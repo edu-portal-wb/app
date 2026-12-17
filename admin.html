@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuition Admin</title>
+  <link id="dynamicFavicon" rel="icon" href="">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #111; padding-bottom: 75px; }
+    header { background: #1a73e8; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 100; }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid rgba(255,255,255,0.8); display: none; }
+    .brand-text h2 { margin: 0; font-size: 16px; line-height: 1.2; }
+    .brand-text small { font-size: 11px; opacity: 0.9; }
+    .login-logo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; display: none; border: 3px solid #1a73e8; }
+    .container { padding: 14px; max-width: 600px; margin: auto; }
+    .card { background: #fff; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 12px; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; }
+    button { background: #1a73e8; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.sec { background: #059669; }
+    button.dark { background: #374151; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; border-top: 1px solid #ddd; z-index: 100; }
+    .nav button { margin: 0; border-radius: 0; background: #fff; color: #555; padding: 12px 4px; font-size: 12px; }
+    .nav button.active { color: #1a73e8; border-top: 3px solid #1a73e8; font-weight: 700; }
+    .hidden { display: none !important; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: #eff6ff; padding: 14px; border-radius: 10px; text-align: center; }
+    .stat b { font-size: 20px; color: #1a73e8; display: block; margin-bottom: 2px; }
+    .list-item { border-bottom: 1px solid #eee; padding: 9px 0; font-size: 14px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- ১. সার্ভার সেটআপ স্ক্রিন -->
+<div id="setupScreen" class="container hidden">
+  <div class="card" style="margin-top:30px;">
+    <h3 style="margin-top:0;">⚙️ সার্ভার কানেক্ট করুন</h3>
+    <p style="font-size:13px; color:#555;">ক্লায়েন্টের Google Apps Script Web App URL (শেষে <code>/exec</code>) এখানে পেস্ট করুন:</p>
+    <input type="url" id="apiInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <button onclick="saveApi()">সেভ ও কানেক্ট করুন</button>
+  </div>
+</div>
+
+<!-- ২. অ্যাডমিন পিন লগইন -->
+<div id="loginScreen" class="container hidden">
+  <div class="card" style="text-align:center; margin-top:40px; padding:24px 18px;">
+    <img id="loginLogo" class="login-logo" alt="Logo">
+    <h2 id="loginInstName" style="margin:0 0 4px;">লোড হচ্ছে...</h2>
+    <small id="loginAddress" style="color:#666; display:block; margin-bottom:14px;"></small>
+    <input type="password" id="pinInput" placeholder="অ্যাডমিন পিন লিখুন (ডিফল্ট: 1234)" style="text-align:center; font-size:18px;">
+    <button onclick="checkPin()">লগইন করুন</button>
+  </div>
+</div>
+
+<!-- ৩. মেইন অ্যাডমিন অ্যাপ -->
+<div id="mainApp" class="hidden">
+  <header>
+    <div class="brand-box">
+      <img id="headerLogo" class="brand-logo" alt="Logo">
+      <div class="brand-text">
+        <h2 id="instName">Tuition Admin</h2>
+        <small id="instSession"></small>
+      </div>
+    </div>
+    <button onclick="resetServer()" style="width:auto; padding:6px 10px; font-size:12px; background:rgba(255,255,255,0.2);">⚙️ সার্ভার</button>
+  </header>
+
+  <div class="container">
+    <!-- ড্যাশবোর্ড ট্যাব -->
+    <div id="tab-dash">
+      <div class="stat-grid">
+        <div class="stat"><b id="totalStu">0</b>মোট স্টুডেন্ট</div>
+        <div class="stat"><b id="totalFee">₹0</b>মোট কালেকশন</div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <h4 style="margin:0 0 6px;">📲 স্টুডেন্টদের অ্যাপ লিংক শেয়ার করুন</h4>
+        <p style="font-size:12px; color:#555; margin:0 0 8px;">এই লিংকটা স্টুডেন্টদের WhatsApp-এ পাঠালে তারা নিজের ফি ও নোটিশ দেখতে পারবে:</p>
+        <button class="sec" onclick="copyStudentLink()">স্টুডেন্ট অ্যাপ লিংক কপি করুন</button>
+      </div>
+
+      <div class="card">
+        <h4 style="margin:0 0 8px;">📊 Excel (CSV) ব্যাকআপ ডাউনলোড</h4>
+        <div class="btn-row">
+          <button class="dark" onclick="exportCSV('students')">স্টুডেন্ট লিস্ট</button>
+          <button class="dark" onclick="exportCSV('fees')">ফি কালেকশন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- স্টুডেন্ট ট্যাব -->
+    <div id="tab-stu" class="hidden">
+      <div class="card">
+        <h4 style="margin:0 0 8px;">➕ নতুন স্টুডেন্ট ভর্তি</h4>
+        <input id="sId" placeholder="Student ID (যেমন: STU01)">
+        <input id="sName" placeholder="স্টুডেন্টের নাম">
+        <input id="sClass" placeholder="ক্লাস (যেমন: Class 10)">
+        <input id="sBatch" placeholder="ব্যাচ (যেমন: Morning)">
+        <input id="sPhone" placeholder="ফোন নম্বর">
+        <input id="sFee" type="number" placeholder="মাসিক ফি (₹)">
+        <button onclick="addStudent()">ভর্তি সেভ করুন</button>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 8px;">📋 স্টুডেন্ট লিস্ট</h4>
+        <div id="studentList">লোড হচ্ছে...</div>
+      </div>
+    </div>
+
+    <!-- ফি কালেকশন ট্যাব -->
+    <div id="tab-fee" class="hidden">
+      <div class="card">
+        <h4 style="margin:0 0 8px;">💰 ফি জমা নিন</h4>
+        <input id="fStuId" placeholder="Student ID (যেমন: STU01)">
+        <input id="fStuName" placeholder="স্টুডেন্টের নাম">
+        <input id="fMonth" placeholder="মাস (যেমন: Jan 2027)">
+        <input id="fAmount" type="number" placeholder="টাকার পরিমাণ (₹)">
+        <select id="fMode"><option>Cash</option><option>UPI / Online</option></select>
+        <button onclick="addFee()">ফি সেভ করুন</button>
+      </div>
+    </div>
+
+    <!-- নোটিশ ট্যাব -->
+    <div id="tab-notice" class="hidden">
+      <div class="card">
+        <h4 style="margin:0 0 8px;">📢 নতুন নোটিশ পাঠান</h4>
+        <input id="nTitle" placeholder="নোটিশের শিরোনাম">
+        <textarea id="nMsg" rows="3" placeholder="বিস্তারিত লিখুন..."></textarea>
+        <input id="nLink" placeholder="YouTube বা PDF লিংক (অপশনাল)">
+        <button onclick="addNotice()">নোটিশ পাবলিশ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="showTab('dash', this)">ড্যাশবোর্ড</button>
+    <button onclick="showTab('stu', this)">স্টুডেন্ট</button>
+    <button onclick="showTab('fee', this)">ফি জমা</button>
+    <button onclick="showTab('notice', this)">নোটিশ</button>
+  </div>
+</div>
+
+<script>
+  const API_KEY = "TUITION_MASTER_ADMIN_API";
+  let DB = {};
+
+  function getApi() { return localStorage.getItem(API_KEY) || ""; }
+
+  window.onload = () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("api")) {
+      localStorage.setItem(API_KEY, params.get("api").trim());
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    if (!getApi()) {
+      document.getElementById("setupScreen").classList.remove("hidden");
+    } else {
+      loadData();
+    }
+  };
+
+  function saveApi() {
+    const url = document.getElementById("apiInput").value.trim();
+    if (!url.endsWith("/exec")) return alert("সঠিক /exec লিংক দিন!");
+    localStorage.setItem(API_KEY, url);
+    location.reload();
+  }
+
+  function resetServer() {
+    if (confirm("সার্ভার লিংক পরিবর্তন করতে চান?")) {
+      localStorage.removeItem(API_KEY);
+      location.reload();
+    }
+  }
+
+  function applyBranding(s) {
+    const name = s.InstituteName || "Tuition Admin";
+    document.getElementById("loginInstName").innerText = name;
+    document.getElementById("instName").innerText = name;
+    document.getElementById("loginAddress").innerText = s.Address || "";
+    document.getElementById("instSession").innerText = s.Session ? ("Session: " + s.Session) : "";
+    document.title = name + " - Admin";
+
+    if (s.LogoURL && s.LogoURL.trim() !== "") {
+      const logo = s.LogoURL.trim();
+      ["loginLogo", "headerLogo"].forEach(id => {
+        const el = document.getElementById(id);
+        el.src = logo;
+        el.style.display = "block";
+      });
+      document.getElementById("dynamicFavicon").href = logo;
+    }
+  }
+
+  async function loadData() {
+    document.getElementById("loginScreen").classList.remove("hidden");
+    try {
+      const res = await fetch(`${getApi()}?action=getAllData`);
+      DB = await res.json();
+      if (DB.status === "success") {
+        applyBranding(DB.settings || {});
+        renderDashboard();
+      }
+    } catch (e) {
+      alert("সার্ভারের সাথে কানেক্ট করা যাচ্ছে না। Apps Script-এ 'Anyone' পারমিশন আছে কি না চেক করুন।");
+    }
+  }
+
+  function checkPin() {
+    const entered = document.getElementById("pinInput").value.trim();
+    const realPin = String(DB.settings?.AdminPIN || "1234");
+    if (entered === realPin) {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+    } else {
+      alert("ভুল পিন!");
+    }
+  }
+
+  function renderDashboard() {
+    document.getElementById("totalStu").innerText = (DB.students || []).length;
+    const total = (DB.fees || []).reduce((sum, f) => sum + Number(f.Amount || 0), 0);
+    document.getElementById("totalFee").innerText = "₹" + total;
+
+    const listHtml = (DB.students || []).map(s =>
+      `<div class="list-item"><b>${s.Name}</b> (${s.StudentID}) - ${s.Class}<br><small>📞 ${s.Phone} | ব্যাচ: ${s.Batch} | ফি: ₹${s.MonthlyFee}</small></div>`
+    ).join("");
+    document.getElementById("studentList").innerHTML = listHtml || "কোনো স্টুডেন্ট নেই।";
+  }
+
+  function copyStudentLink() {
+    const baseUrl = window.location.href.replace("admin.html", "student.html").split("?")[0];
+    const studentLink = `${baseUrl}?api=${encodeURIComponent(getApi())}`;
+    navigator.clipboard.writeText(studentLink).then(() => {
+      alert("স্টুডেন্ট অ্যাপের লিংক কপি হয়েছে! এবার WhatsApp-এ পেস্ট করে দিন।");
+    });
+  }
+
+  function exportCSV(type) {
+    const rows = DB[type] || [];
+    if (!rows.length) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই!");
+    const headers = Object.keys(rows[0]);
+    const csv = [
+      headers.join(","),
+      ...rows.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
+    ].join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${type}_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  async function postData(action, data) {
+    const res = await fetch(getApi(), { method: "POST", body: JSON.stringify({ action, data }) });
+    const out = await res.json();
+    if (out.status === "success") {
+      alert("সফলভাবে সেভ হয়েছে!");
+      const fresh = await fetch(`${getApi()}?action=getAllData`);
+      DB = await fresh.json();
+      renderDashboard();
+    } else {
+      alert("সমস্যা হয়েছে: " + out.message);
+    }
+  }
+
+  function addStudent() {
+    postData("addStudent", {
+      StudentID: sId.value, Name: sName.value, Class: sClass.value,
+      Batch: sBatch.value, Phone: sPhone.value, GuardianPhone: sPhone.value,
+      MonthlyFee: sFee.value, JoinDate: new Date().toLocaleDateString()
+    });
+  }
+
+  function addFee() {
+    postData("addFee", {
+      ReceiptNo: "REC" + Date.now().toString().slice(-5),
+      Date: new Date().toLocaleDateString(),
+      StudentID: fStuId.value, StudentName: fStuName.value,
+      Month: fMonth.value, Amount: fAmount.value, Mode: fMode.value
+    });
+  }
+
+  function addNotice() {
+    postData("addNotice", {
+      Date: new Date().toLocaleDateString(),
+      Title: nTitle.value, Message: nMsg.value, VideoOrLink: nLink.value
+    });
+  }
+
+  function showTab(name, btn) {
+    ["dash", "stu", "fee", "notice"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+    document.getElementById("tab-" + name).classList.remove("hidden");
+    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+</script>
+</body>
+</html>
