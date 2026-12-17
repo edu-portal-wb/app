@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+  <link id="stuFavicon" rel="icon" href="">
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #111; }
+    header { background: #059669; color: #fff; padding: 18px 16px; text-align: center; }
+    .stu-logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid #fff; margin: 0 auto 8px; display: none; }
+    header h2 { margin: 0; font-size: 19px; }
+    header small { display: block; opacity: 0.9; margin-top: 4px; font-size: 12px; }
+    .container { padding: 14px; max-width: 550px; margin: auto; }
+    .card { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 12px; }
+    input, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; }
+    button { background: #059669; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    .hidden { display: none !important; }
+    .row { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 14px; }
+    footer { text-align: center; font-size: 12px; color: #666; padding: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <img id="stuLogo" class="stu-logo" alt="Logo">
+  <h2 id="instTitle">Student Portal</h2>
+  <small id="instMeta"></small>
+</header>
+
+<div class="container">
+  <!-- লগইন বক্স -->
+  <div id="loginBox" class="card">
+    <h3 style="margin-top:0;">স্টুডেন্ট লগইন</h3>
+    <input id="stuId" placeholder="Student ID (যেমন: STU01)">
+    <input id="stuPhone" placeholder="রেজিস্টার্ড ফোন নম্বর">
+    <button onclick="loginStudent()">লগইন করুন</button>
+  </div>
+
+  <!-- স্টুডেন্ট ড্যাশবোর্ড -->
+  <div id="stuDash" class="hidden">
+    <div class="card">
+      <h3 id="sNameTitle" style="margin:0 0 6px;"></h3>
+      <div id="sDetails" style="font-size:14px; color:#444;"></div>
+    </div>
+
+    <div class="card">
+      <h4 style="margin:0 0 8px;">📢 সাম্প্রতিক নোটিশ</h4>
+      <div id="noticeBox">কোনো নোটিশ নেই।</div>
+    </div>
+
+    <div class="card">
+      <h4 style="margin:0 0 8px;">💰 আপনার জমা দেওয়া ফি</h4>
+      <div id="feeBox">কোনো রেকর্ড পাওয়া যায়নি।</div>
+    </div>
+
+    <button onclick="location.reload()" style="background:#6b7280;">লগআউট</button>
+  </div>
+</div>
+
+<footer id="instFooter"></footer>
+
+<script>
+  const API_KEY = "TUITION_MASTER_STUDENT_API";
+  function getApi() { return localStorage.getItem(API_KEY) || ""; }
+
+  function applyBranding(s) {
+    const name = s.InstituteName || "Student Portal";
+    document.getElementById("instTitle").innerText = name;
+    document.title = name;
+    document.getElementById("instMeta").innerText = s.Address || "";
+    document.getElementById("instFooter").innerText = s.Phone ? ("যোগাযোগ: " + s.Phone) : "";
+
+    if (s.LogoURL && s.LogoURL.trim() !== "") {
+      const logo = s.LogoURL.trim();
+      const el = document.getElementById("stuLogo");
+      el.src = logo;
+      el.style.display = "block";
+      document.getElementById("stuFavicon").href = logo;
+    }
+  }
+
+  window.onload = async () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("api")) {
+      localStorage.setItem(API_KEY, params.get("api").trim());
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    if (!getApi()) {
+      document.body.innerHTML = "<p style='padding:20px; text-align:center;'>অ্যাপটি সঠিক লিংক দিয়ে ওপেন করুন।</p>";
+      return;
+    }
+    try {
+      const res = await fetch(`${getApi()}?action=getSettings`);
+      const data = await res.json();
+      if (data.status === "success") applyBranding(data.data || {});
+    } catch (e) {}
+  };
+
+  async function loginStudent() {
+    const id = document.getElementById("stuId").value.trim();
+    const phone = document.getElementById("stuPhone").value.trim();
+    if (!id || !phone) return alert("ID এবং ফোন নম্বর দুটোই দিন।");
+
+    const res = await fetch(`${getApi()}?action=studentLogin&id=${encodeURIComponent(id)}&phone=${encodeURIComponent(phone)}`);
+    const data = await res.json();
+
+    if (data.status !== "success") return alert(data.message);
+    if (data.settings) applyBranding(data.settings);
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("stuDash").classList.remove("hidden");
+
+    const s = data.student;
+    document.getElementById("sNameTitle").innerText = s.Name + " (" + s.StudentID + ")";
+    document.getElementById("sDetails").innerHTML = `ক্লাস: <b>${s.Class}</b> | ব্যাচ: <b>${s.Batch}</b> | মাসিক ফি: <b>₹${s.MonthlyFee}</b>`;
+
+    document.getElementById("noticeBox").innerHTML = (data.notices || []).reverse().map(n =>
+      `<div class="row"><b>${n.Title}</b> <small>(${n.Date})</small><br>${n.Message} ${n.VideoOrLink ? `<br><a href="${n.VideoOrLink}" target="_blank">লিংক দেখুন</a>` : ""}</div>`
+    ).join("") || "কোনো নোটিশ নেই।";
+
+    document.getElementById("feeBox").innerHTML = (data.fees || []).reverse().map(f =>
+      `<div class="row"><b>${f.Month}</b> — ₹${f.Amount} (${f.Mode})<br><small>তারিখ: ${f.Date} | রসিদ: ${f.ReceiptNo}</small></div>`
+    ).join("") || "এখনো কোনো ফি জমা হয়নি।";
+  }
+</script>
+</body>
+</html>
