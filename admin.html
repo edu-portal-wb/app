@@ -3,143 +3,294 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tuition Admin</title>
+  <title>Tuition Admin Panel</title>
   <link id="dynamicFavicon" rel="icon" href="">
+  <!-- প্রিমিয়াম বাংলা ফন্ট ও আইকন -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f3f4f6; color: #111; padding-bottom: 75px; }
-    header { background: #1a73e8; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 100; }
-    .brand-box { display: flex; align-items: center; gap: 10px; }
-    .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid rgba(255,255,255,0.8); display: none; }
-    .brand-text h2 { margin: 0; font-size: 16px; line-height: 1.2; }
-    .brand-text small { font-size: 11px; opacity: 0.9; }
-    .login-logo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; display: none; border: 3px solid #1a73e8; }
-    .container { padding: 14px; max-width: 600px; margin: auto; }
-    .card { background: #fff; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 12px; }
-    input, select, textarea, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; }
-    button { background: #1a73e8; color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button.sec { background: #059669; }
-    button.dark { background: #374151; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; border-top: 1px solid #ddd; z-index: 100; }
-    .nav button { margin: 0; border-radius: 0; background: #fff; color: #555; padding: 12px 4px; font-size: 12px; }
-    .nav button.active { color: #1a73e8; border-top: 3px solid #1a73e8; font-weight: 700; }
-    .hidden { display: none !important; }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat { background: #eff6ff; padding: 14px; border-radius: 10px; text-align: center; }
-    .stat b { font-size: 20px; color: #1a73e8; display: block; margin-bottom: 2px; }
-    .list-item { border-bottom: 1px solid #eee; padding: 9px 0; font-size: 14px; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    body { font-family: 'Hind Siliguri', sans-serif; background-color: #f1f5f9; }
+    .nav-active { background: #2563eb; color: #ffffff !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+    .mob-active { color: #2563eb !important; font-weight: 700; }
   </style>
 </head>
-<body>
+<body class="text-slate-800 antialiased">
 
-<!-- ১. সার্ভার সেটআপ স্ক্রিন -->
-<div id="setupScreen" class="container hidden">
-  <div class="card" style="margin-top:30px;">
-    <h3 style="margin-top:0;">⚙️ সার্ভার কানেক্ট করুন</h3>
-    <p style="font-size:13px; color:#555;">ক্লায়েন্টের Google Apps Script Web App URL (শেষে <code>/exec</code>) এখানে পেস্ট করুন:</p>
-    <input type="url" id="apiInput" placeholder="https://script.google.com/macros/s/.../exec">
-    <button onclick="saveApi()">সেভ ও কানেক্ট করুন</button>
-  </div>
-</div>
-
-<!-- ২. অ্যাডমিন পিন লগইন -->
-<div id="loginScreen" class="container hidden">
-  <div class="card" style="text-align:center; margin-top:40px; padding:24px 18px;">
-    <img id="loginLogo" class="login-logo" alt="Logo">
-    <h2 id="loginInstName" style="margin:0 0 4px;">লোড হচ্ছে...</h2>
-    <small id="loginAddress" style="color:#666; display:block; margin-bottom:14px;"></small>
-    <input type="password" id="pinInput" placeholder="অ্যাডমিন পিন লিখুন (ডিফল্ট: 1234)" style="text-align:center; font-size:18px;">
-    <button onclick="checkPin()">লগইন করুন</button>
-  </div>
-</div>
-
-<!-- ৩. মেইন অ্যাডমিন অ্যাপ -->
-<div id="mainApp" class="hidden">
-  <header>
-    <div class="brand-box">
-      <img id="headerLogo" class="brand-logo" alt="Logo">
-      <div class="brand-text">
-        <h2 id="instName">Tuition Admin</h2>
-        <small id="instSession"></small>
+  <!-- ১. সার্ভার সেটআপ স্ক্রিন -->
+  <div id="setupScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 to-blue-900">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-7">
+      <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+        <i class="fa-solid fa-server"></i>
       </div>
+      <h2 class="text-2xl font-bold text-slate-900">সার্ভার কানেক্ট করুন</h2>
+      <p class="text-sm text-slate-500 mt-1 mb-5">আপনার Google Apps Script-এর Web App URL (যার শেষে <code>/exec</code> আছে) নিচে পেস্ট করুন:</p>
+      <input type="url" id="apiInput" placeholder="https://script.google.com/macros/s/.../exec"
+        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm mb-4">
+      <button onclick="saveApi()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg transition">
+        সেভ ও কানেক্ট করুন
+      </button>
     </div>
-    <button onclick="resetServer()" style="width:auto; padding:6px 10px; font-size:12px; background:rgba(255,255,255,0.2);">⚙️ সার্ভার</button>
-  </header>
+  </div>
 
-  <div class="container">
-    <!-- ড্যাশবোর্ড ট্যাব -->
-    <div id="tab-dash">
-      <div class="stat-grid">
-        <div class="stat"><b id="totalStu">0</b>মোট স্টুডেন্ট</div>
-        <div class="stat"><b id="totalFee">₹0</b>মোট কালেকশন</div>
+  <!-- ২. অ্যাডমিন পিন লগইন স্ক্রিন -->
+  <div id="loginScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-900">
+    <div class="bg-white/95 backdrop-blur w-full max-w-sm rounded-3xl shadow-2xl p-8 text-center">
+      <img id="loginLogo" class="hidden w-20 h-20 rounded-full object-cover mx-auto mb-3 border-4 border-blue-100 shadow-md" alt="Logo">
+      <div id="loginDefaultIcon" class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h2 id="loginInstName" class="text-2xl font-bold text-slate-900">লোড হচ্ছে...</h2>
+      <p id="loginAddress" class="text-xs text-slate-500 mt-1 mb-4"></p>
+
+      <!-- কানেকশন এরর অ্যালার্ট -->
+      <div id="connErrorBox" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-xl mb-4 text-left">
+        <b><i class="fa-solid fa-triangle-exclamation"></i> সার্ভার কানেক্ট হয়নি!</b><br>
+        Apps Script-এ গিয়ে <b>Deploy > Manage deployments > Who has access: Anyone</b> সেট করুন।
       </div>
 
-      <div class="card" style="margin-top:12px;">
-        <h4 style="margin:0 0 6px;">📲 স্টুডেন্টদের অ্যাপ লিংক শেয়ার করুন</h4>
-        <p style="font-size:12px; color:#555; margin:0 0 8px;">এই লিংকটা স্টুডেন্টদের WhatsApp-এ পাঠালে তারা নিজের ফি ও নোটিশ দেখতে পারবে:</p>
-        <button class="sec" onclick="copyStudentLink()">স্টুডেন্ট অ্যাপ লিংক কপি করুন</button>
-      </div>
+      <input type="password" id="pinInput" placeholder="অ্যাডমিন পিন (ডিফল্ট: 1234)"
+        class="w-full px-4 py-3 text-center text-lg tracking-widest rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4">
+      <button onclick="checkPin()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition">
+        লগইন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+      </button>
+      <button onclick="resetServer()" class="mt-4 text-xs text-slate-400 hover:text-slate-600 underline">সার্ভার লিংক পরিবর্তন করুন</button>
+    </div>
+  </div>
 
-      <div class="card">
-        <h4 style="margin:0 0 8px;">📊 Excel (CSV) ব্যাকআপ ডাউনলোড</h4>
-        <div class="btn-row">
-          <button class="dark" onclick="exportCSV('students')">স্টুডেন্ট লিস্ট</button>
-          <button class="dark" onclick="exportCSV('fees')">ফি কালেকশন</button>
+  <!-- ৩. মেইন অ্যাডমিন অ্যাপ -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col md:flex-row">
+
+    <!-- ডেস্কটপ সাইডবার -->
+    <aside class="hidden md:flex md:flex-col w-64 bg-slate-900 text-slate-300 fixed inset-y-0 left-0 z-30">
+      <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+        <img id="sideLogo" class="hidden w-10 h-10 rounded-full object-cover border-2 border-blue-500 bg-white">
+        <div id="sideIcon" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="overflow-hidden">
+          <h2 id="sideInstName" class="text-white font-bold text-base truncate">Tuition Admin</h2>
+          <p id="sideSession" class="text-xs text-slate-400">Session 2027</p>
         </div>
       </div>
+
+      <nav class="flex-1 p-4 space-y-2">
+        <button onclick="showTab('dash')" id="d-dash" class="nav-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-slate-800">
+          <i class="fa-solid fa-chart-pie w-5"></i> ড্যাশবোর্ড
+        </button>
+        <button onclick="showTab('stu')" id="d-stu" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-slate-800">
+          <i class="fa-solid fa-users w-5"></i> স্টুডেন্ট ম্যানেজমেন্ট
+        </button>
+        <button onclick="showTab('fee')" id="d-fee" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-slate-800">
+          <i class="fa-solid fa-indian-rupee-sign w-5"></i> ফি কালেকশন
+        </button>
+        <button onclick="showTab('notice')" id="d-notice" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-slate-800">
+          <i class="fa-solid fa-bullhorn w-5"></i> নোটিশ বোর্ড
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800">
+        <button onclick="resetServer()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">
+          <i class="fa-solid fa-gear"></i> সার্ভার সেটিংস
+        </button>
+      </div>
+    </aside>
+
+    <!-- মেইন কন্টেন্ট এরিয়া -->
+    <div class="flex-1 md:ml-64 flex flex-col pb-20 md:pb-8">
+
+      <!-- টপ হেডার বার -->
+      <header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 sticky top-0 z-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img id="mobLogo" class="hidden md:hidden w-9 h-9 rounded-full object-cover border border-blue-500">
+          <div>
+            <h1 id="topInstName" class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Tuition Admin</h1>
+            <span id="connBadge" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> সার্ভার কানেক্টেড
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshData()" title="রিফ্রেশ করুন" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> রিফ্রেশ
+          </button>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-8 max-w-5xl w-full mx-auto space-y-6">
+
+        <!-- ট্যাব ১: ড্যাশবোর্ড -->
+        <section id="tab-dash" class="space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-5 rounded-2xl shadow-lg">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-blue-100 text-xs font-medium">মোট স্টুডেন্ট</p>
+                  <h3 id="totalStu" class="text-3xl font-bold mt-1">0</h3>
+                </div>
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-2xl shadow-lg">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-emerald-100 text-xs font-medium">মোট ফি কালেকশন</p>
+                  <h3 id="totalFee" class="text-3xl font-bold mt-1">₹0</h3>
+                </div>
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-wallet"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-2 lg:col-span-1 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+              <div>
+                <p class="text-slate-500 text-xs font-medium">মোট প্রকাশিত নোটিশ</p>
+                <h3 id="totalNotice" class="text-3xl font-bold text-slate-800 mt-1">0</h3>
+              </div>
+              <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-lg">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- স্টুডেন্ট অ্যাপ শেয়ার ও এক্সেল ব্যাকআপ -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes text-emerald-600"></i> স্টুডেন্ট পোর্টাল শেয়ার করুন
+              </h4>
+              <p class="text-xs text-slate-500 mt-1 mb-4">এই লিংকটা স্টুডেন্টদের WhatsApp গ্রুপে দিলে তারা নিজেদের ফি ও নোটিশ দেখতে পারবে।</p>
+              <div class="flex gap-2">
+                <button onclick="copyStudentLink()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition">
+                  <i class="fa-regular fa-copy mr-1"></i> লিংক কপি করুন
+                </button>
+                <button onclick="shareStudentWhatsApp()" class="px-4 py-2.5 bg-green-100 hover:bg-green-200 text-green-700 text-sm font-semibold rounded-xl transition">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-file-excel text-blue-600"></i> এক্সেল (CSV) ব্যাকআপ
+              </h4>
+              <p class="text-xs text-slate-500 mt-1 mb-4">যেকোনো সময় ১ ক্লিকে আপনার সমস্ত ডেটা এক্সেল ফাইলে ডাউনলোড করে রাখুন।</p>
+              <div class="flex gap-2">
+                <button onclick="exportCSV('students')" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition">
+                  <i class="fa-solid fa-download mr-1"></i> স্টুডেন্ট লিস্ট
+                </button>
+                <button onclick="exportCSV('fees')" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition">
+                  <i class="fa-solid fa-download mr-1"></i> ফি রিপোর্ট
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ট্যাব ২: স্টুডেন্ট ম্যানেজমেন্ট -->
+        <section id="tab-stu" class="hidden space-y-6">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-user-plus text-blue-600"></i> নতুন স্টুডেন্ট ভর্তি
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <input id="sId" placeholder="স্টুডেন্ট আইডি (যেমন: STU01)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <input id="sName" placeholder="স্টুডেন্টের পুরো নাম" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <input id="sClass" placeholder="ক্লাস (যেমন: Class 10)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <input id="sBatch" placeholder="ব্যাচ (যেমন: Morning)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <input id="sPhone" type="tel" placeholder="ফোন নম্বর (১০ সংখ্যা)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+              <input id="sFee" type="number" placeholder="মাসিক ফি (₹)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <button onclick="addStudent()" class="mt-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow transition">
+              <i class="fa-solid fa-check mr-1"></i> ভর্তি সেভ করুন
+            </button>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <h3 class="font-bold text-slate-800">স্টুডেন্ট তালিকা</h3>
+              <input id="stuSearch" oninput="renderStudents()" placeholder="নাম বা আইডি দিয়ে খুঁজুন..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-64 outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div id="studentList" class="divide-y divide-slate-100">লোড হচ্ছে...</div>
+          </div>
+        </section>
+
+        <!-- ট্যাব ৩: ফি কালেকশন -->
+        <section id="tab-fee" class="hidden space-y-6">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-indian-rupee-sign text-emerald-600"></i> ফি জমা নিন
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="feeStuSelect" onchange="autoFillFeeStudent()" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">-- তালিকা থেকে স্টুডেন্ট বেছে নিন --</option>
+              </select>
+              <input id="fStuId" placeholder="স্টুডেন্ট আইডি" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+              <input id="fStuName" placeholder="স্টুডেন্টের নাম" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+              <input id="fMonth" placeholder="মাস (যেমন: January 2027)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+              <input id="fAmount" type="number" placeholder="টাকার পরিমাণ (₹)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+              <select id="fMode" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+                <option>Cash (নগদ)</option>
+                <option>UPI / Online</option>
+              </select>
+            </div>
+            <button onclick="addFee()" class="mt-4 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow transition">
+              <i class="fa-solid fa-receipt mr-1"></i> ফি জমা সেভ করুন
+            </button>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-3">সাম্প্রতিক ফি কালেকশন</h3>
+            <div id="feeList" class="divide-y divide-slate-100">কোনো রেকর্ড নেই।</div>
+          </div>
+        </section>
+
+        <!-- ট্যাব ৪: নোটিশ বোর্ড -->
+        <section id="tab-notice" class="hidden space-y-6">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-amber-500"></i> নতুন নোটিশ পাবলিশ করুন
+            </h3>
+            <div class="space-y-3">
+              <input id="nTitle" placeholder="নোটিশের শিরোনাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+              <textarea id="nMsg" rows="3" placeholder="নোটিশের বিস্তারিত বিবরণ লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              <input id="nLink" placeholder="YouTube ভিডিও বা PDF লিংক (অপশনাল)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <button onclick="addNotice()" class="mt-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow transition">
+              <i class="fa-solid fa-paper-plane mr-1"></i> নোটিশ পাঠান
+            </button>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-3">পূর্বের নোটিশসমূহ</h3>
+            <div id="noticeList" class="divide-y divide-slate-100">কোনো নোটিশ নেই।</div>
+          </div>
+        </section>
+
+      </main>
     </div>
 
-    <!-- স্টুডেন্ট ট্যাব -->
-    <div id="tab-stu" class="hidden">
-      <div class="card">
-        <h4 style="margin:0 0 8px;">➕ নতুন স্টুডেন্ট ভর্তি</h4>
-        <input id="sId" placeholder="Student ID (যেমন: STU01)">
-        <input id="sName" placeholder="স্টুডেন্টের নাম">
-        <input id="sClass" placeholder="ক্লাস (যেমন: Class 10)">
-        <input id="sBatch" placeholder="ব্যাচ (যেমন: Morning)">
-        <input id="sPhone" placeholder="ফোন নম্বর">
-        <input id="sFee" type="number" placeholder="মাসিক ফি (₹)">
-        <button onclick="addStudent()">ভর্তি সেভ করুন</button>
-      </div>
-      <div class="card">
-        <h4 style="margin:0 0 8px;">📋 স্টুডেন্ট লিস্ট</h4>
-        <div id="studentList">লোড হচ্ছে...</div>
-      </div>
-    </div>
+    <!-- মোবাইল বটম নেভিগেশন -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30 shadow-lg">
+      <button onclick="showTab('dash')" id="m-dash" class="mob-active flex flex-col items-center text-[11px] text-slate-500 px-3">
+        <i class="fa-solid fa-chart-pie text-lg mb-0.5"></i> ড্যাশবোর্ড
+      </button>
+      <button onclick="showTab('stu')" id="m-stu" class="flex flex-col items-center text-[11px] text-slate-500 px-3">
+        <i class="fa-solid fa-users text-lg mb-0.5"></i> স্টুডেন্ট
+      </button>
+      <button onclick="showTab('fee')" id="m-fee" class="flex flex-col items-center text-[11px] text-slate-500 px-3">
+        <i class="fa-solid fa-indian-rupee-sign text-lg mb-0.5"></i> ফি জমা
+      </button>
+      <button onclick="showTab('notice')" id="m-notice" class="flex flex-col items-center text-[11px] text-slate-500 px-3">
+        <i class="fa-solid fa-bullhorn text-lg mb-0.5"></i> নোটিশ
+      </button>
+    </nav>
 
-    <!-- ফি কালেকশন ট্যাব -->
-    <div id="tab-fee" class="hidden">
-      <div class="card">
-        <h4 style="margin:0 0 8px;">💰 ফি জমা নিন</h4>
-        <input id="fStuId" placeholder="Student ID (যেমন: STU01)">
-        <input id="fStuName" placeholder="স্টুডেন্টের নাম">
-        <input id="fMonth" placeholder="মাস (যেমন: Jan 2027)">
-        <input id="fAmount" type="number" placeholder="টাকার পরিমাণ (₹)">
-        <select id="fMode"><option>Cash</option><option>UPI / Online</option></select>
-        <button onclick="addFee()">ফি সেভ করুন</button>
-      </div>
-    </div>
-
-    <!-- নোটিশ ট্যাব -->
-    <div id="tab-notice" class="hidden">
-      <div class="card">
-        <h4 style="margin:0 0 8px;">📢 নতুন নোটিশ পাঠান</h4>
-        <input id="nTitle" placeholder="নোটিশের শিরোনাম">
-        <textarea id="nMsg" rows="3" placeholder="বিস্তারিত লিখুন..."></textarea>
-        <input id="nLink" placeholder="YouTube বা PDF লিংক (অপশনাল)">
-        <button onclick="addNotice()">নোটিশ পাবলিশ করুন</button>
-      </div>
-    </div>
   </div>
-
-  <div class="nav">
-    <button class="active" onclick="showTab('dash', this)">ড্যাশবোর্ড</button>
-    <button onclick="showTab('stu', this)">স্টুডেন্ট</button>
-    <button onclick="showTab('fee', this)">ফি জমা</button>
-    <button onclick="showTab('notice', this)">নোটিশ</button>
-  </div>
-</div>
 
 <script>
   const API_KEY = "TUITION_MASTER_ADMIN_API";
@@ -156,19 +307,19 @@
     if (!getApi()) {
       document.getElementById("setupScreen").classList.remove("hidden");
     } else {
-      loadData();
+      loadData(true);
     }
   };
 
   function saveApi() {
     const url = document.getElementById("apiInput").value.trim();
-    if (!url.endsWith("/exec")) return alert("সঠিক /exec লিংক দিন!");
+    if (!url.endsWith("/exec")) return alert("সঠিক Apps Script /exec লিংক দিন!");
     localStorage.setItem(API_KEY, url);
     location.reload();
   }
 
   function resetServer() {
-    if (confirm("সার্ভার লিংক পরিবর্তন করতে চান?")) {
+    if (confirm("সার্ভার URL পরিবর্তন করতে চান?")) {
       localStorage.removeItem(API_KEY);
       location.reload();
     }
@@ -176,36 +327,43 @@
 
   function applyBranding(s) {
     const name = s.InstituteName || "Tuition Admin";
-    document.getElementById("loginInstName").innerText = name;
-    document.getElementById("instName").innerText = name;
+    ["loginInstName", "sideInstName", "topInstName"].forEach(id => document.getElementById(id).innerText = name);
     document.getElementById("loginAddress").innerText = s.Address || "";
-    document.getElementById("instSession").innerText = s.Session ? ("Session: " + s.Session) : "";
+    document.getElementById("sideSession").innerText = s.Session ? ("Session " + s.Session) : "Admin Panel";
     document.title = name + " - Admin";
 
     if (s.LogoURL && s.LogoURL.trim() !== "") {
       const logo = s.LogoURL.trim();
-      ["loginLogo", "headerLogo"].forEach(id => {
+      ["loginLogo", "sideLogo", "mobLogo"].forEach(id => {
         const el = document.getElementById(id);
         el.src = logo;
-        el.style.display = "block";
+        el.classList.remove("hidden");
       });
+      document.getElementById("loginDefaultIcon").classList.add("hidden");
+      document.getElementById("sideIcon").classList.add("hidden");
       document.getElementById("dynamicFavicon").href = logo;
     }
   }
 
-  async function loadData() {
-    document.getElementById("loginScreen").classList.remove("hidden");
+  async function loadData(showLogin = false) {
+    if (showLogin) document.getElementById("loginScreen").classList.remove("hidden");
     try {
       const res = await fetch(`${getApi()}?action=getAllData`);
       DB = await res.json();
       if (DB.status === "success") {
+        document.getElementById("connErrorBox").classList.add("hidden");
         applyBranding(DB.settings || {});
-        renderDashboard();
+        renderAll();
+      } else {
+        throw new Error("Invalid response");
       }
     } catch (e) {
-      alert("সার্ভারের সাথে কানেক্ট করা যাচ্ছে না। Apps Script-এ 'Anyone' পারমিশন আছে কি না চেক করুন।");
+      document.getElementById("loginInstName").innerText = "সার্ভার কানেকশন এরর";
+      document.getElementById("connErrorBox").classList.remove("hidden");
     }
   }
+
+  function refreshData() { loadData(false); }
 
   function checkPin() {
     const entered = document.getElementById("pinInput").value.trim();
@@ -214,40 +372,100 @@
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
     } else {
-      alert("ভুল পিন!");
+      alert("ভুল পিন দিয়েছেন! আবার চেষ্টা করুন।");
     }
   }
 
-  function renderDashboard() {
-    document.getElementById("totalStu").innerText = (DB.students || []).length;
-    const total = (DB.fees || []).reduce((sum, f) => sum + Number(f.Amount || 0), 0);
-    document.getElementById("totalFee").innerText = "₹" + total;
+  function renderAll() {
+    const students = DB.students || [];
+    const fees = DB.fees || [];
+    const notices = DB.notices || [];
 
-    const listHtml = (DB.students || []).map(s =>
-      `<div class="list-item"><b>${s.Name}</b> (${s.StudentID}) - ${s.Class}<br><small>📞 ${s.Phone} | ব্যাচ: ${s.Batch} | ফি: ₹${s.MonthlyFee}</small></div>`
-    ).join("");
-    document.getElementById("studentList").innerHTML = listHtml || "কোনো স্টুডেন্ট নেই।";
+    document.getElementById("totalStu").innerText = students.length;
+    document.getElementById("totalFee").innerText = "₹" + fees.reduce((sum, f) => sum + Number(f.Amount || 0), 0);
+    document.getElementById("totalNotice").innerText = notices.length;
+
+    // স্টুডেন্ট ড্রপডাউন আপডেট
+    const sel = document.getElementById("feeStuSelect");
+    sel.innerHTML = `<option value="">-- তালিকা থেকে স্টুডেন্ট বেছে নিন --</option>` +
+      students.map((s, i) => `<option value="${i}">${s.Name} (${s.StudentID}) - ${s.Class}</option>`).join("");
+
+    renderStudents();
+
+    // ফি লিস্ট
+    document.getElementById("feeList").innerHTML = fees.slice().reverse().slice(0, 20).map(f => `
+      <div class="py-3 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm text-slate-800">${f.StudentName} <span class="text-xs text-slate-400">(${f.StudentID})</span></p>
+          <p class="text-xs text-slate-500">${f.Month} • ${f.Mode} • ${f.Date}</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-sm">₹${f.Amount}</span>
+      </div>
+    `).join("") || `<p class="text-sm text-slate-400 py-4 text-center">এখনো কোনো ফি জমা হয়নি।</p>`;
+
+    // নোটিশ লিস্ট
+    document.getElementById("noticeList").innerHTML = notices.slice().reverse().map(n => `
+      <div class="py-3">
+        <div class="flex justify-between items-center">
+          <h4 class="font-bold text-sm text-slate-800">${n.Title}</h4>
+          <span class="text-[11px] text-slate-400">${n.Date}</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">${n.Message}</p>
+        ${n.VideoOrLink ? `<a href="${n.VideoOrLink}" target="_blank" class="inline-block mt-1.5 text-xs text-blue-600 font-semibold hover:underline"><i class="fa-solid fa-link"></i> লিংক ওপেন করুন</a>` : ""}
+      </div>
+    `).join("") || `<p class="text-sm text-slate-400 py-4 text-center">কোনো নোটিশ নেই।</p>`;
+  }
+
+  function renderStudents() {
+    const q = (document.getElementById("stuSearch").value || "").toLowerCase();
+    const list = (DB.students || []).filter(s =>
+      String(s.Name).toLowerCase().includes(q) || String(s.StudentID).toLowerCase().includes(q)
+    );
+    document.getElementById("studentList").innerHTML = list.map(s => `
+      <div class="py-3 flex items-center justify-between gap-2">
+        <div>
+          <p class="font-bold text-sm text-slate-800">${s.Name} <span class="text-xs font-normal text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md ml-1">${s.StudentID}</span></p>
+          <p class="text-xs text-slate-500 mt-0.5">${s.Class} • ব্যাচ: ${s.Batch} • মাসিক ফি: <b>₹${s.MonthlyFee}</b></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tel:${s.Phone}" class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs hover:bg-blue-100"><i class="fa-solid fa-phone"></i></a>
+          <a href="https://wa.me/91${String(s.Phone).replace(/\D/g,'').slice(-10)}" target="_blank" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm hover:bg-emerald-100"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    `).join("") || `<p class="text-sm text-slate-400 py-4 text-center">কোনো স্টুডেন্ট পাওয়া যায়নি।</p>`;
+  }
+
+  function autoFillFeeStudent() {
+    const idx = document.getElementById("feeStuSelect").value;
+    if (idx === "") return;
+    const s = DB.students[idx];
+    document.getElementById("fStuId").value = s.StudentID;
+    document.getElementById("fStuName").value = s.Name;
+    document.getElementById("fAmount").value = s.MonthlyFee;
+  }
+
+  function getStudentPortalUrl() {
+    const baseUrl = window.location.href.replace("admin.html", "student.html").split("?")[0];
+    return `${baseUrl}?api=${encodeURIComponent(getApi())}`;
   }
 
   function copyStudentLink() {
-    const baseUrl = window.location.href.replace("admin.html", "student.html").split("?")[0];
-    const studentLink = `${baseUrl}?api=${encodeURIComponent(getApi())}`;
-    navigator.clipboard.writeText(studentLink).then(() => {
-      alert("স্টুডেন্ট অ্যাপের লিংক কপি হয়েছে! এবার WhatsApp-এ পেস্ট করে দিন।");
-    });
+    navigator.clipboard.writeText(getStudentPortalUrl()).then(() => alert("স্টুডেন্ট অ্যাপের লিংক কপি হয়েছে!"));
+  }
+
+  function shareStudentWhatsApp() {
+    const inst = DB.settings?.InstituteName || "আমাদের কোচিং";
+    const text = `${inst}-এর স্টুডেন্ট পোর্টাল লিংক:\n${getStudentPortalUrl()}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
   function exportCSV(type) {
     const rows = DB[type] || [];
     if (!rows.length) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই!");
     const headers = Object.keys(rows[0]);
-    const csv = [
-      headers.join(","),
-      ...rows.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
-    ].join("\n");
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const csv = [headers.join(","), ...rows.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))].join("\n");
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
     a.download = `${type}_${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
   }
@@ -257,15 +475,14 @@
     const out = await res.json();
     if (out.status === "success") {
       alert("সফলভাবে সেভ হয়েছে!");
-      const fresh = await fetch(`${getApi()}?action=getAllData`);
-      DB = await fresh.json();
-      renderDashboard();
+      refreshData();
     } else {
       alert("সমস্যা হয়েছে: " + out.message);
     }
   }
 
   function addStudent() {
+    if (!sId.value || !sName.value) return alert("আইডি এবং নাম অবশ্যই দিতে হবে।");
     postData("addStudent", {
       StudentID: sId.value, Name: sName.value, Class: sClass.value,
       Batch: sBatch.value, Phone: sPhone.value, GuardianPhone: sPhone.value,
@@ -274,26 +491,30 @@
   }
 
   function addFee() {
+    if (!fStuId.value || !fAmount.value) return alert("স্টুডেন্ট আইডি এবং টাকার পরিমাণ দিন।");
     postData("addFee", {
-      ReceiptNo: "REC" + Date.now().toString().slice(-5),
-      Date: new Date().toLocaleDateString(),
+      ReceiptNo: "REC" + Date.now().toString().slice(-5), Date: new Date().toLocaleDateString(),
       StudentID: fStuId.value, StudentName: fStuName.value,
       Month: fMonth.value, Amount: fAmount.value, Mode: fMode.value
     });
   }
 
   function addNotice() {
+    if (!nTitle.value || !nMsg.value) return alert("নোটিশের শিরোনাম ও বিবরণ দিন।");
     postData("addNotice", {
-      Date: new Date().toLocaleDateString(),
-      Title: nTitle.value, Message: nMsg.value, VideoOrLink: nLink.value
+      Date: new Date().toLocaleDateString(), Title: nTitle.value, Message: nMsg.value, VideoOrLink: nLink.value
     });
   }
 
-  function showTab(name, btn) {
-    ["dash", "stu", "fee", "notice"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+  function showTab(name) {
+    ["dash", "stu", "fee", "notice"].forEach(t => {
+      document.getElementById("tab-" + t).classList.add("hidden");
+      document.getElementById("d-" + t).classList.remove("nav-active");
+      document.getElementById("m-" + t).classList.remove("mob-active");
+    });
     document.getElementById("tab-" + name).classList.remove("hidden");
-    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+    document.getElementById("d-" + name).classList.add("nav-active");
+    document.getElementById("m-" + name).classList.add("mob-active");
   }
 </script>
 </body>
