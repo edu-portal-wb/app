@@ -2,596 +2,769 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduShine by Shyamal Sir - Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" id="metaThemeColor" content="#0f766e">
   <link id="dynamicFavicon" rel="icon" href="">
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>EduShine by Shyamal Sir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Hind Siliguri', sans-serif; background-color: #f1f5f9; }
-    
-    /* EduShine Blink / Glow Animation */
+    :root {
+      --bg-page: linear-gradient(180deg, #f3f7f6 0%, #f8fafc 100%);
+      --bg-solid: #f3f7f6;
+      --dash-hero-top: #0f766e;
+      --dash-hero-grad: linear-gradient(180deg, #0f766e 0%, #0d9488 100%);
+      --dash-hero-fg: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subcard: #f0fdfa;
+      --bg-input: #ffffff;
+      --accent: #0d9488;
+      --accent-light: #0f766e;
+      --accent-grad: linear-gradient(135deg, #14b8a6, #0f766e);
+      --accent-text: #ffffff;
+      --accent-soft: rgba(13, 148, 136, 0.11);
+      --accent-border: rgba(13, 148, 136, 0.28);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.13);
+      --shadow-card: 0 8px 22px rgba(15, 118, 110, 0.08);
+      --ease-fast: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg-page); background-color: var(--bg-solid); color: var(--text); padding-bottom: 32px; overscroll-behavior-y: contain; user-select: none; }
+    input, select, textarea { user-select: text; -webkit-user-select: text; }
+
+    /* ===== BRAND ANIMATIONS ===== */
     @keyframes edushineBlink {
-      0%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(59, 130, 246, 0.8); transform: scale(1); }
-      50% { opacity: 0.45; text-shadow: 0 0 2px rgba(59, 130, 246, 0.2); transform: scale(1.03); }
+      0%, 100% { opacity: 1; text-shadow: 0 0 14px rgba(253, 224, 71, 0.75); transform: scale(1); }
+      50% { opacity: 0.65; text-shadow: 0 0 2px rgba(253, 224, 71, 0.15); transform: scale(1.03); }
     }
-    .blink-brand { animation: edushineBlink 1.8s infinite ease-in-out; }
+    .blink-brand { animation: edushineBlink 1.8s infinite ease-in-out; display: inline-block; }
 
-    /* Shyamal Sir Sliding Animation */
     @keyframes slideAcross {
-      0% { transform: translateX(-18px); }
-      50% { transform: translateX(18px); }
-      100% { transform: translateX(-18px); }
+      0% { transform: translateX(-14px); }
+      50% { transform: translateX(14px); }
+      100% { transform: translateX(-14px); }
     }
-    .slide-sir { display: inline-block; animation: slideAcross 3.2s infinite ease-in-out; }
+    .slide-sir { display: inline-block; animation: slideAcross 3s infinite ease-in-out; }
 
-    .nav-active { background: #2563eb; color: #fff !important; }
-    .mob-active { color: #2563eb !important; font-weight: 700; }
+    /* ===== SUPER-FAST SPLASH ===== */
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 999;
+      background: linear-gradient(160deg, #064e3b 0%, #0f766e 55%, #042f2e 100%);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 24px; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #splashScreen.hide { opacity: 0; transform: scale(1.05); pointer-events: none; }
+    .splash-ring {
+      width: 102px; height: 102px; border-radius: 50%; padding: 4px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      box-shadow: 0 0 0 10px rgba(253,224,71,0.16);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .splash-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; }
+    .splash-bar { width: 120px; height: 3.5px; border-radius: 99px; background: rgba(255,255,255,0.2); margin-top: 22px; overflow: hidden; }
+    .splash-fill { height: 100%; width: 0%; background: #fde047; animation: loadBar 0.28s ease-out forwards; }
+    @keyframes loadBar { to { width: 100%; } }
+
+    /* ===== LOGIN GATE ===== */
+    #loginScreen {
+      position: fixed; inset: 0; z-index: 200;
+      background: linear-gradient(160deg, #064e3b 0%, #0f766e 55%, #042f2e 100%);
+      display: none; justify-content: center; align-items: center; padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 360px; background: #ffffff; border-radius: 26px;
+      padding: 26px 22px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    /* ===== TOPBAR & HERO ===== */
+    header.app-topbar {
+      background: var(--dash-hero-top); color: var(--dash-hero-fg);
+      padding: 12px 15px 10px; position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #fde047; background: #fff; cursor: pointer; flex-shrink: 0; }
+    .brand-fallback { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fde047; background: rgba(255,255,255,0.18); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+    .top-ic-btn {
+      height: 35px; padding: 0 10px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.14);
+      color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .top-ic-btn:active { transform: scale(0.92); }
+    .mini-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+    .mini-dot.off { background: #f87171; }
+
+    .container { max-width: 620px; margin: 14px auto; padding: 0 14px; }
+    .page { display: none; }
+    .page.active { display: block; animation: pageZoom 0.16s var(--ease-fast); }
+    @keyframes pageZoom { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .dash-hero {
+      background: var(--dash-hero-grad); color: var(--dash-hero-fg);
+      padding: 6px 18px 54px; border-radius: 0 0 30px 30px; margin: -14px -14px 0;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+    }
+    .dash-stats-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 11px;
+      margin-top: -38px; margin-bottom: 18px; position: relative; z-index: 3;
+    }
+    .dash-stat-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px 13px; box-shadow: var(--shadow-card); cursor: pointer;
+    }
+    .dash-stat-card:active { transform: scale(0.96); }
+    .dsc-line { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-2); padding: 4px 0; }
+    .dsc-line + .dsc-line { border-top: 1px dashed var(--border); }
+    .dsc-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-light); }
+    .dsc-pill.ok { background: var(--success-soft); color: var(--success); }
+    .dsc-pill.due { background: var(--danger-soft); color: var(--danger); }
+
+    /* ===== BIG 2-COLUMN TILES ===== */
+    .dash-tiles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-bottom: 16px; }
+    .dash-tile {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px 12px 18px; min-height: 138px;
+      text-align: center; cursor: pointer; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      transition: transform 0.12s var(--ease-fast);
+    }
+    .dash-tile:active { transform: scale(0.94); border-color: var(--accent); }
+    .dash-tile-circle { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    .dash-tile-label { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .dash-tile-sub { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: -5px; }
+    .dash-tile-badge { position: absolute; top: 9px; right: 9px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+
+    .dash-highlight-banner {
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #f59e0b 100%);
+      color: #1c1917; border-radius: 20px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.22); cursor: pointer;
+    }
+
+    /* ===== SUBPAGE BAR, CARDS, FORMS ===== */
+    .subpage-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 13px; background: var(--bg-card); border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 15px; box-shadow: var(--shadow-card);
+    }
+    .subpage-bar.show { display: flex; }
+    .subpage-back-btn { background: var(--accent-soft); color: var(--accent-light); border: 1px solid var(--accent-border); padding: 6px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .card { background: var(--bg-card); border-radius: 18px; padding: 15px; box-shadow: var(--shadow-card); margin-bottom: 13px; border: 1px solid var(--border); }
+    .card-title { font-size: 14.5px; font-weight: 800; color: var(--accent-light); margin-bottom: 10px; }
+    .class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .class-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3.5px solid var(--accent); border-radius: 15px; padding: 13px; cursor: pointer; box-shadow: var(--shadow-card); }
+    .class-card:active { transform: scale(0.96); }
+    .student-row { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .student-row:active { transform: scale(0.97); border-color: var(--accent); }
+    .badge-ok { background: var(--success-soft); color: var(--success); padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+    .badge-due { background: var(--danger-soft); color: var(--danger); padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+
+    .form-group { margin-bottom: 11px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--accent-light); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 14px; background: var(--bg-input); color: var(--text); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { width: 100%; padding: 12px; border: 1px solid var(--accent-border); border-radius: 13px; font-size: 13.5px; font-weight: 800; cursor: pointer; color: var(--accent-light); background: var(--bg-card); }
+    .btn:active { transform: scale(0.96); }
+    .btn-accent { background: var(--accent-grad); color: var(--accent-text); border: none; }
+
+    /* ===== BOTTOM SHEET MODAL ===== */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2, 8, 18, 0.72); z-index: 60; justify-content: center; align-items: flex-end; }
+    .modal-bg.open { display: flex; }
+    .modal-sheet { background: var(--bg-solid); border-top: 3px solid var(--accent); width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 18px 15px; animation: sheetUp 0.2s var(--ease-fast); }
+    @keyframes sheetUp { from { transform: translateY(20px); } to { transform: translateY(0); } }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+    .close-btn { border: 1px solid var(--accent-border); background: var(--accent-soft); width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; color: var(--accent-light); }
+    .tab-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--border); padding: 4px; border-radius: 13px; margin-bottom: 12px; }
+    .tab-switch button { padding: 8px; border: none; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; background: transparent; color: var(--text-2); }
+    .tab-switch button.active { background: #fff; color: var(--accent-light); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fde047; padding: 10px 18px; border-radius: 30px; font-size: 12.5px; font-weight: 700; display: none; z-index: 250; border: 1.5px solid #fde047; }
   </style>
 </head>
-<body class="text-slate-800 antialiased pb-20 md:pb-6">
+<body>
 
-  <!-- ১. সার্ভার সেটআপ স্ক্রিন -->
-  <div id="setupScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-900">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6">
-      <h2 class="text-xl font-bold text-slate-900">⚙️ সার্ভার কানেক্ট করুন</h2>
-      <p class="text-xs text-slate-500 mt-1 mb-4">Google Apps Script-এর Web App URL (`/exec`) এখানে পেস্ট করুন:</p>
-      <input type="url" id="apiInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-3 outline-none focus:ring-2 focus:ring-blue-500">
-      <button onclick="saveApi()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl">সেভ ও কানেক্ট করুন</button>
+  <!-- 1. SUPER-FAST ANIMATED SPLASH -->
+  <div id="splashScreen">
+    <div class="splash-ring">
+      <img id="splashLogo" style="display:none;" alt="Logo">
+      <span id="splashDefIcon" style="font-size:44px;">🎓</span>
+    </div>
+    <h1 class="blink-brand" style="margin:16px 0 2px;font-size:30px;font-weight:800;color:#fde047;">EduShine</h1>
+    <div style="overflow:hidden;"><p class="slide-sir" style="margin:0;font-size:13px;font-weight:700;color:#e2e8f0;letter-spacing:1.5px;">by Shyamal Sir</p></div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+
+  <!-- 2. PIN LOGIN SCREEN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <img id="loginLogo" style="display:none;width:74px;height:74px;border-radius:50%;object-fit:cover;margin:0 auto 10px;border:3px solid #0f766e;">
+      <div id="loginDefIcon" style="width:66px;height:66px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px;">🎓</div>
+      <h2 class="blink-brand" style="margin:0;font-size:28px;font-weight:800;color:#0f766e;">EduShine</h2>
+      <div style="overflow:hidden;margin-bottom:16px;"><p class="slide-sir" style="margin:2px 0 0;font-size:13px;font-weight:700;color:#475569;">by Shyamal Sir</p></div>
+      <input type="password" id="pinInput" placeholder="অ্যাডমিন পিন (1234)" style="text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px;">
+      <button onclick="checkPin()" class="btn btn-accent">লগইন করুন →</button>
     </div>
   </div>
 
-  <!-- ২. লগইন স্ক্রিন -->
-  <div id="loginScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-950">
-    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-7 text-center">
-      <img id="loginLogo" class="hidden w-20 h-20 rounded-full object-cover mx-auto mb-3 border-4 border-blue-100 shadow">
-      <div id="loginDefIcon" class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg">
-        <i class="fa-solid fa-graduation-cap"></i>
+  <!-- HIDDEN LOGO PICKER -->
+  <input type="file" id="logoPicker" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+
+  <!-- 3. TOP HEADER -->
+  <header class="app-topbar">
+    <div class="brand">
+      <img id="hdrLogo" class="brand-logo" style="display:none;" onclick="document.getElementById('logoPicker').click()" title="লোগো পাল্টান">
+      <div id="hdrDefIcon" class="brand-fallback" onclick="document.getElementById('logoPicker').click()" title="লোগো সেট করুন">📷</div>
+      <div onclick="openPage('home')" style="cursor:pointer;min-width:0;">
+        <div class="blink-brand" style="font-size:18px;font-weight:800;color:#fde047;line-height:1.1;">EduShine</div>
+        <div style="overflow:hidden;"><small class="slide-sir" style="font-size:11px;font-weight:700;color:#e2e8f0;">by Shyamal Sir</small></div>
       </div>
-      <h1 class="text-3xl font-extrabold text-blue-700 blink-brand tracking-wide">EduShine</h1>
-      <div class="overflow-hidden py-1">
-        <p class="text-sm font-bold text-slate-600 slide-sir">by Shyamal Sir</p>
-      </div>
-      <input type="password" id="pinInput" placeholder="অ্যাডমিন পিন (1234)" class="w-full mt-4 px-4 py-3 text-center text-lg tracking-widest rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500">
-      <button onclick="checkPin()" class="w-full mt-3 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg">লগইন করুন</button>
     </div>
-  </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="top-ic-btn" onclick="copyStudentLink()">📲 Student Link</button>
+      <button class="top-ic-btn" onclick="syncNow(false)"><span id="syncLbl">Sync</span><span id="netDot" class="mini-dot"></span></button>
+      <button class="top-ic-btn" onclick="lockApp()" title="Lock">🔒</button>
+    </div>
+  </header>
 
-  <!-- ৩. মেইন অ্যাডমিন অ্যাপ -->
-  <div id="mainApp" class="hidden min-h-screen flex flex-col md:flex-row">
+  <div class="container">
+    <!-- SUBPAGE BACK BAR -->
+    <div id="subpageBar" class="subpage-bar">
+      <button class="subpage-back-btn" onclick="openPage('home')">← Home</button>
+      <div id="subpageTitle" style="font-weight:800;font-size:14.5px;">Dashboard</div>
+    </div>
 
-    <!-- ডেস্কটপ সাইডবার -->
-    <aside class="hidden md:flex md:flex-col w-64 bg-slate-900 text-slate-300 fixed inset-y-0 left-0 z-30">
-      <div class="p-5 border-b border-slate-800 text-center">
-        <div onclick="document.getElementById('logoPicker').click()" class="relative w-16 h-16 mx-auto cursor-pointer group">
-          <img id="sideLogo" class="hidden w-16 h-16 rounded-full object-cover border-2 border-blue-400 bg-white">
-          <div id="sideDefIcon" class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
-          <span class="absolute bottom-0 right-0 w-6 h-6 bg-white text-slate-900 rounded-full flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-camera"></i></span>
-        </div>
-        <h2 class="text-xl font-extrabold text-blue-400 blink-brand mt-2">EduShine</h2>
-        <div class="overflow-hidden"><p class="text-xs font-semibold text-slate-300 slide-sir">by Shyamal Sir</p></div>
-        <p class="text-[10px] text-slate-500 mt-1">লোগো বদলাতে ছবিতে ক্লিক করুন</p>
-      </div>
-
-      <nav class="flex-1 p-3 space-y-1.5">
-        <button onclick="showTab('dash')" id="d-dash" class="nav-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium"><i class="fa-solid fa-chart-pie w-5"></i> ড্যাশবোর্ড</button>
-        <button onclick="showTab('classes')" id="d-classes" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800"><i class="fa-solid fa-layer-group w-5"></i> ক্লাস (1 - 12)</button>
-        <button onclick="showTab('dues')" id="d-dues" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800"><i class="fa-solid fa-circle-exclamation w-5"></i> ডিউ লিস্ট</button>
-        <button onclick="showTab('notice')" id="d-notice" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800"><i class="fa-solid fa-bullhorn w-5"></i> নোটিশ বোর্ড</button>
-      </nav>
-    </aside>
-
-    <!-- হিডেন লোগো ফাইল ইনপুট -->
-    <input type="file" id="logoPicker" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
-
-    <!-- মেইন কন্টেন্ট -->
-    <div class="flex-1 md:ml-64 flex flex-col">
-      <!-- মোবাইল ও টপ হেডার -->
-      <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-20 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div onclick="document.getElementById('logoPicker').click()" class="relative cursor-pointer md:hidden" title="লোগো পাল্টান">
-            <img id="mobLogo" class="hidden w-10 h-10 rounded-full object-cover border-2 border-blue-500">
-            <div id="mobDefIcon" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-base"><i class="fa-solid fa-camera"></i></div>
-          </div>
+    <!-- PAGE 1: HOME DASHBOARD -->
+    <div id="page-home" class="page active">
+      <div class="dash-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-xl font-extrabold text-blue-700 blink-brand leading-none">EduShine</h1>
-              <span id="syncBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">Live</span>
-            </div>
-            <div class="overflow-hidden"><p class="text-xs font-bold text-slate-600 slide-sir">by Shyamal Sir</p></div>
+            <div style="font-size:11.5px;opacity:0.9;letter-spacing:1px;">WELCOME BACK</div>
+            <div style="font-size:22px;font-weight:800;margin-top:2px;">SHYAMAL SIR</div>
+            <div style="font-size:11px;opacity:0.85;">লোগো বদলাতে বাঁদিকের ছবিতে ক্লিক করুন</div>
           </div>
+          <span style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);">Owner Panel</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="copyStudentLink()" class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold"><i class="fa-solid fa-share-nodes mr-1"></i> স্টুডেন্ট লিংক</button>
-          <button onclick="syncData()" class="p-2 bg-slate-100 rounded-lg text-slate-600 text-xs"><i class="fa-solid fa-rotate-right"></i></button>
+      </div>
+
+      <!-- OVERLAPPING LIVE SUMMARY STRIP -->
+      <div class="dash-stats-row">
+        <div class="dash-stat-card" onclick="openPage('classes')">
+          <div class="dsc-line"><span>👥 Students</span><span id="stTotal" class="dsc-pill">0</span></div>
+          <div class="dsc-line"><span>📊 Evaluated</span><span id="stEval" class="dsc-pill ok">0</span></div>
         </div>
-      </header>
+        <div class="dash-stat-card" onclick="openPage('dues')">
+          <div class="dsc-line"><span>💰 Collection</span><span id="stNet" class="dsc-pill ok">₹0</span></div>
+          <div class="dsc-line"><span>⚠️ Month Due</span><span id="stDue" class="dsc-pill due">₹0</span></div>
+        </div>
+      </div>
 
-      <main class="p-4 md:p-6 max-w-5xl w-full mx-auto space-y-5">
+      <!-- 2-COLUMN BIG HERO ACTION TILES -->
+      <div class="dash-tiles-grid">
+        <div class="dash-tile" onclick="openPage('classes')">
+          <div class="dash-tile-circle" style="background:rgba(37,99,235,0.12);color:#2563eb;">📚</div>
+          <div class="dash-tile-label">Classes (1 - 12)</div>
+          <div class="dash-tile-sub">Performance &amp; Marks</div>
+        </div>
+        <div class="dash-tile" onclick="openPage('entry')">
+          <div class="dash-tile-circle" style="background:rgba(16,185,129,0.14);color:#059669;">➕</div>
+          <div class="dash-tile-label">New Admission</div>
+          <div id="tileNextId" class="dash-tile-sub">Next: ESS001</div>
+        </div>
+        <div class="dash-tile" onclick="openPage('dues')">
+          <span id="tileDueBadge" class="dash-tile-badge" style="display:none;">0</span>
+          <div class="dash-tile-circle" style="background:rgba(220,38,38,0.12);color:#dc2626;">⚠️</div>
+          <div class="dash-tile-label">Due List</div>
+          <div class="dash-tile-sub">Monthly Unpaid</div>
+        </div>
+        <div class="dash-tile" onclick="openPage('notices')">
+          <div class="dash-tile-circle" style="background:rgba(245,158,11,0.15);color:#d97706;">📢</div>
+          <div class="dash-tile-label">Notice Board</div>
+          <div class="dash-tile-sub">Send Updates</div>
+        </div>
+      </div>
 
-        <!-- ট্যাব ১: ড্যাশবোর্ড -->
-        <section id="tab-dash" class="space-y-5">
-          <!-- ৩টি মেইন হিসাব কার্ড -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-4 rounded-2xl shadow">
-              <p class="text-xs text-blue-100">মোট স্টুডেন্ট</p>
-              <h3 id="statStudents" class="text-3xl font-extrabold mt-1">0</h3>
-            </div>
-            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-4 rounded-2xl shadow">
-              <p class="text-xs text-emerald-100">নিট কালেকশন (Net Collection)</p>
-              <h3 id="statNetCollection" class="text-3xl font-extrabold mt-1">₹0</h3>
-            </div>
-            <div onclick="showTab('dues')" class="cursor-pointer bg-gradient-to-br from-rose-500 to-red-600 text-white p-4 rounded-2xl shadow">
-              <p class="text-xs text-rose-100">চলতি মাসের মোট ডিউ (Due)</p>
-              <h3 id="statTotalDue" class="text-3xl font-extrabold mt-1">₹0</h3>
-              <p id="statDueCount" class="text-[11px] text-rose-100 mt-0.5">0 জন বাকি</p>
-            </div>
-          </div>
-
-          <!-- কুইক ক্লাস সিলেক্টর (Class 1 to 12) -->
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="flex justify-between items-center mb-3">
-              <h3 class="font-bold text-slate-800"><i class="fa-solid fa-layer-group text-blue-600 mr-1"></i> ক্লাস সিলেক্ট করুন (Class 1 - 12)</h3>
-              <button onclick="openAddStudentModal()" class="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-plus mr-1"></i> নতুন ভর্তি</button>
-            </div>
-            <div id="dashClassGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
-          </div>
-        </section>
-
-        <!-- ট্যাব ২: ক্লাস ও স্টুডেন্ট লিস্ট -->
-        <section id="tab-classes" class="hidden space-y-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <select id="classFilter" onchange="renderClassStudents()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50 outline-none">
-                  <option value="ALL">সব ক্লাস (1 - 12)</option>
-                </select>
-                <input id="stuSearch" oninput="renderClassStudents()" placeholder="নাম বা ESS আইডি..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm w-40 sm:w-56 outline-none">
-              </div>
-              <button onclick="openAddStudentModal()" class="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-user-plus mr-1"></i> নতুন স্টুডেন্ট</button>
-            </div>
-            <div id="classStudentList" class="divide-y divide-slate-100"></div>
-          </div>
-        </section>
-
-        <!-- ট্যাব ৩: ডিউ লিস্ট -->
-        <section id="tab-dues" class="hidden space-y-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-circle-exclamation text-rose-600 mr-1"></i> চলতি মাসের ডিউ লিস্ট</h3>
-                <p id="currentMonthLabel" class="text-xs text-slate-500"></p>
-              </div>
-              <span id="dueTotalBadge" class="px-3 py-1 bg-rose-100 text-rose-700 font-bold text-sm rounded-full">₹0</span>
-            </div>
-            <div id="dueListBox" class="divide-y divide-slate-100"></div>
-          </div>
-        </section>
-
-        <!-- ট্যাব ৪: নোটিশ -->
-        <section id="tab-notice" class="hidden space-y-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h3 class="font-bold text-slate-800">📢 নতুন নোটিশ পাঠান</h3>
-            <input id="nTitle" placeholder="নোটিশের শিরোনাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-            <textarea id="nMsg" rows="3" placeholder="বিস্তারিত লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
-            <input id="nLink" placeholder="YouTube বা PDF লিংক (অপশনাল)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-            <button onclick="addNotice()" class="px-5 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl">নোটিশ পাবলিশ করুন</button>
-          </div>
-        </section>
-
-      </main>
+      <!-- BOTTOM HIGHLIGHT BANNER -->
+      <div class="dash-highlight-banner" onclick="openPage('dues')">
+        <div>
+          <div style="font-size:14.5px;font-weight:800;">NET COLLECTION: <span id="bannerNet">₹0</span></div>
+          <div id="bannerDueSub" style="font-size:12px;font-weight:600;color:#44403c;">Tap to view monthly due list</div>
+        </div>
+        <div style="font-size:20px;font-weight:800;">→</div>
+      </div>
     </div>
 
-    <!-- মোবাইল বটম বার -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30 shadow-lg">
-      <button onclick="showTab('dash')" id="m-dash" class="mob-active flex flex-col items-center text-[11px] text-slate-500"><i class="fa-solid fa-chart-pie text-lg"></i>ড্যাশবোর্ড</button>
-      <button onclick="showTab('classes')" id="m-classes" class="flex flex-col items-center text-[11px] text-slate-500"><i class="fa-solid fa-layer-group text-lg"></i>ক্লাস</button>
-      <button onclick="showTab('dues')" id="m-dues" class="flex flex-col items-center text-[11px] text-slate-500"><i class="fa-solid fa-circle-exclamation text-lg"></i>ডিউ লিস্ট</button>
-      <button onclick="showTab('notice')" id="m-notice" class="flex flex-col items-center text-[11px] text-slate-500"><i class="fa-solid fa-bullhorn text-lg"></i>নোটিশ</button>
-    </nav>
-  </div>
+    <!-- PAGE 2: CLASSES (1 - 12) -->
+    <div id="page-classes" class="page">
+      <div id="classGridView">
+        <input id="globalSearch" oninput="renderGlobalSearch()" placeholder="নাম বা ESS আইডি দিয়ে খুঁজুন..." style="margin-bottom:12px;">
+        <div id="globalSearchResults"></div>
+        <div id="classGrid" class="class-grid"></div>
+      </div>
+      <div id="classListView" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <button class="subpage-back-btn" onclick="closeClassView()">← All Classes</button>
+          <strong id="activeClassTitle" style="color:var(--accent-light);font-size:16px;"></strong>
+          <button class="subpage-back-btn" onclick="openEntryForClass()">+ Add</button>
+        </div>
+        <div id="classStudentList"></div>
+      </div>
+    </div>
 
-  <!-- মোডাল ১: নতুন স্টুডেন্ট ভর্তি (অটো ESS001 আইডি) -->
-  <div id="addStuModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-5 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-bold text-slate-900">➕ নতুন স্টুডেন্ট ভর্তি</h3>
-        <button onclick="closeModal('addStuModal')" class="text-slate-400 text-lg">&times;</button>
+    <!-- PAGE 3: NEW ADMISSION (+ ENTRY) -->
+    <div id="page-entry" class="page">
+      <div class="card">
+        <div class="card-title">➕ নতুন স্টুডেন্ট ভর্তি (Auto ID: <span id="nextIdPreview">ESS001</span>)</div>
+        <form id="entryForm" onsubmit="saveNewStudent(event)">
+          <div class="form-group"><label>Student Name *</label><input id="fName" required placeholder="স্টুডেন্টের পুরো নাম"></div>
+          <div class="row-2">
+            <div class="form-group"><label>Class (1 - 12) *</label><select id="fClass" required></select></div>
+            <div class="form-group"><label>Mobile Number *</label><input id="fMobile" type="tel" maxlength="10" required placeholder="10-digit"></div>
+          </div>
+          <div class="row-2">
+            <div class="form-group"><label>Batch</label><input id="fBatch" placeholder="Morning / Evening"></div>
+            <div class="form-group"><label>Monthly Fee (₹) *</label><input id="fFee" type="number" required placeholder="যেমন: 500"></div>
+          </div>
+          <div class="form-group"><label>Admission Date *</label><input id="fJoinDate" type="date" required></div>
+          <button type="submit" class="btn btn-accent">💾 ভর্তি সেভ করুন</button>
+        </form>
       </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-[11px] font-bold text-slate-500">Student ID (Auto)</label>
-          <input id="sId" readonly class="w-full px-3 py-2 rounded-xl border bg-blue-50 text-blue-700 font-bold text-sm">
-        </div>
-        <div>
-          <label class="text-[11px] font-bold text-slate-500">Class (1 - 12)</label>
-          <select id="sClass" class="w-full px-3 py-2 rounded-xl border text-sm"></select>
-        </div>
+    </div>
+
+    <!-- PAGE 4: DUE LIST -->
+    <div id="page-dues" class="page">
+      <div class="card" style="background:linear-gradient(135deg,#991b1b,#7f1d1d);color:#fff;text-align:center;">
+        <div style="font-size:12px;opacity:0.9;">চলতি মাসের মোট বকেয়া (<span id="curMonthLbl"></span>)</div>
+        <div id="dueHeroAmt" style="font-size:28px;font-weight:800;margin-top:3px;">₹0</div>
       </div>
-      <input id="sName" placeholder="স্টুডেন্টের পুরো নাম" class="w-full px-3 py-2.5 rounded-xl border text-sm">
-      <div class="grid grid-cols-2 gap-2.5">
-        <input id="sPhone" type="tel" placeholder="ফোন নম্বর" class="w-full px-3 py-2.5 rounded-xl border text-sm">
-        <input id="sBatch" placeholder="ব্যাচ (Morning/Evening)" class="w-full px-3 py-2.5 rounded-xl border text-sm">
+      <div class="card">
+        <div class="card-title">বকেয়া স্টুডেন্ট তালিকা</div>
+        <div id="dueListBox"></div>
       </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-[11px] font-bold text-slate-500">মাসিক বেতন (₹)</label>
-          <input id="sFee" type="number" placeholder="যেমন: 500" class="w-full px-3 py-2 rounded-xl border text-sm">
-        </div>
-        <div>
-          <label class="text-[11px] font-bold text-slate-500">অ্যাডমিশন ডেট</label>
-          <input id="sJoinDate" type="date" class="w-full px-3 py-2 rounded-xl border text-sm">
-        </div>
+    </div>
+
+    <!-- PAGE 5: NOTICES -->
+    <div id="page-notices" class="page">
+      <div class="card">
+        <div class="card-title">📢 নতুন নোটিশ পাবলিশ করুন</div>
+        <form onsubmit="saveNotice(event)">
+          <div class="form-group"><label>Title *</label><input id="nTitle" required placeholder="নোটিশের শিরোনাম"></div>
+          <div class="form-group"><label>Message *</label><textarea id="nMsg" rows="3" required placeholder="বিস্তারিত লিখুন..."></textarea></div>
+          <div class="form-group"><label>YouTube / PDF Link (Optional)</label><input id="nLink" placeholder="https://..."></div>
+          <button type="submit" class="btn btn-accent">নোটিশ পাঠান</button>
+        </form>
       </div>
-      <button onclick="saveNewStudent()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl">ভর্তি সেভ করুন</button>
+      <div class="card">
+        <div class="card-title">পূর্বের নোটিশসমূহ</div>
+        <div id="noticeListBox"></div>
+      </div>
     </div>
   </div>
 
-  <!-- মোডাল ২: স্টুডেন্ট প্রোফাইল (Performance + Marks + Monthly Fee) -->
-  <div id="stuProfileModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-    <div class="bg-white w-full max-w-lg rounded-3xl p-5 max-h-[92vh] overflow-y-auto space-y-4">
-      <div class="flex justify-between items-start border-b pb-3">
+  <!-- STUDENT PROFILE BOTTOM-SHEET MODAL (PERFORMANCE + MARKS + FEES) -->
+  <div id="profileModal" class="modal-bg" onclick="if(event.target===this) closeProfile()">
+    <div class="modal-sheet">
+      <div class="modal-top">
         <div>
-          <h3 id="pName" class="text-lg font-extrabold text-slate-900"></h3>
-          <p id="pMeta" class="text-xs text-slate-500"></p>
+          <div id="pName" style="font-size:18px;font-weight:800;color:var(--accent-light);"></div>
+          <div id="pMeta" style="font-size:12px;color:var(--muted);font-weight:600;"></div>
         </div>
-        <button onclick="closeModal('stuProfileModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">&times;</button>
+        <button class="close-btn" onclick="closeProfile()">✕</button>
       </div>
 
-      <!-- প্রোফাইল ট্যাব সুইচার -->
-      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
-        <button onclick="switchProfileTab('perf')" id="pt-perf" class="py-2 rounded-lg bg-white shadow text-xs font-bold text-blue-600">📊 পারফরম্যান্স ও মার্কস</button>
-        <button onclick="switchProfileTab('fee')" id="pt-fee" class="py-2 rounded-lg text-xs font-bold text-slate-600">💰 মাসিক বেতন (Fee)</button>
+      <div class="tab-switch">
+        <button id="ptPerfBtn" class="active" onclick="switchPTab('perf')">📊 Performance &amp; Marks</button>
+        <button id="ptFeeBtn" onclick="switchPTab('fee')">💰 Monthly Fee</button>
       </div>
 
-      <!-- পারফরম্যান্স ও মার্কস ফর্ম -->
-      <div id="pTab-perf" class="space-y-3">
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="mSubject" placeholder="বিষয় (যেমন: History / Math)" class="px-3 py-2 rounded-xl border text-sm">
-          <select id="mAttendance" class="px-3 py-2 rounded-xl border text-sm font-bold">
-            <option value="Present">Present (উপস্থিত)</option>
-            <option value="Absent">Absent (অনুপস্থিত)</option>
-          </select>
+      <!-- TAB A: PERFORMANCE, MARKS & FEEDBACK -->
+      <div id="pTab-perf">
+        <div class="row-2" style="margin-bottom:8px;">
+          <input id="mSubject" placeholder="Subject (e.g. Math/History)">
+          <select id="mAttendance"><option value="Present">Present ✓</option><option value="Absent">Absent ✕</option></select>
         </div>
-
-        <div class="bg-slate-50 p-3 rounded-xl space-y-2 border">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold text-slate-700">স্টুডেন্টের গ্রেড / স্ট্যান্ডিং:</span>
-            <select id="mGradePreset" onchange="applyGradePreset()" class="px-2.5 py-1 rounded-lg border text-xs font-bold bg-white">
+        <div class="card" style="background:var(--bg-subcard);padding:11px;margin-bottom:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:12px;color:var(--accent-light);">Quick Standing / Grade:</strong>
+            <select id="mGradePreset" onchange="applyGradePreset()" style="width:auto;padding:5px 8px;font-size:12px;font-weight:700;">
               <option value="9">Excellent (85-100%)</option>
               <option value="7">Good (65-80%)</option>
               <option value="5">Average (50-60%)</option>
-              <option value="3">Down / Needs Focus (&lt;50%)</option>
+              <option value="3">Down / Needs Focus</option>
             </select>
           </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label>Attention (0-10): <input id="mAtt" type="number" max="10" min="0" value="9" class="w-full p-1.5 border rounded-lg bg-white"></label>
-            <label>Understanding (0-10): <input id="mUnd" type="number" max="10" min="0" value="9" class="w-full p-1.5 border rounded-lg bg-white"></label>
-            <label>Participation (0-10): <input id="mPart" type="number" max="10" min="0" value="8" class="w-full p-1.5 border rounded-lg bg-white"></label>
-            <label>Classwork (0-10): <input id="mCw" type="number" max="10" min="0" value="9" class="w-full p-1.5 border rounded-lg bg-white"></label>
-            <label>Homework Score (0-10): <input id="mHwScore" type="number" max="10" min="0" value="9" class="w-full p-1.5 border rounded-lg bg-white"></label>
-            <label>Homework Status:
-              <select id="mHwStatus" class="w-full p-1.5 border rounded-lg bg-white">
-                <option>Completed</option><option>Incomplete</option><option>Not Done</option>
-              </select>
-            </label>
+          <div class="row-2" style="gap:7px;">
+            <div><label style="font-size:11px;">Attention (0-10)</label><input id="mAtt" type="number" min="0" max="10" value="9" style="padding:7px;"></div>
+            <div><label style="font-size:11px;">Understanding (0-10)</label><input id="mUnd" type="number" min="0" max="10" value="9" style="padding:7px;"></div>
+            <div><label style="font-size:11px;">Participation (0-10)</label><input id="mPart" type="number" min="0" max="10" value="8" style="padding:7px;"></div>
+            <div><label style="font-size:11px;">Classwork (0-10)</label><input id="mCw" type="number" min="0" max="10" value="9" style="padding:7px;"></div>
+            <div><label style="font-size:11px;">Homework Score (0-10)</label><input id="mHwScore" type="number" min="0" max="10" value="9" style="padding:7px;"></div>
+            <div><label style="font-size:11px;">Homework Status</label><select id="mHwStatus" style="padding:7px;"><option>Completed</option><option>Incomplete</option><option>Not Done</option></select></div>
           </div>
         </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="mTestScore" type="number" placeholder="পরীক্ষার প্রাপ্ত নম্বর (যেমন: 18)" class="px-3 py-2 rounded-xl border text-sm">
-          <input id="mTestFull" type="number" placeholder="পূর্ণমান (যেমন: 20)" value="20" class="px-3 py-2 rounded-xl border text-sm">
+        <div class="row-2" style="margin-bottom:8px;">
+          <input id="mTestScore" type="number" placeholder="Test Marks (e.g. 16)">
+          <input id="mTestFull" type="number" value="20" placeholder="Full Marks (20)">
         </div>
-        <textarea id="mRemark" rows="2" placeholder="Teacher's Remark (যেমন: আজকের ক্লাসে ভালো মনোযোগ দিয়েছে...)" class="w-full px-3 py-2 rounded-xl border text-sm"></textarea>
-        <button onclick="savePerformance()" class="w-full py-3 bg-emerald-600 text-white font-bold rounded-xl shadow">পারফরম্যান্স ও মার্কস সেভ করুন</button>
+        <textarea id="mRemark" rows="2" placeholder="Teacher's Feedback / Remark (বাংলায় বা ইংরেজিতে)..." style="margin-bottom:10px;"></textarea>
+        <button onclick="savePerformance()" class="btn btn-accent">⚡ সেভ করুন (স্টুডেন্ট অ্যাপে গ্রাফ আপডেট হবে)</button>
       </div>
 
-      <!-- মাসিক বেতন ফর্ম -->
-      <div id="pTab-fee" class="hidden space-y-3">
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="pfMonth" class="px-3 py-2 rounded-xl border text-sm font-bold">
-          <input id="pfAmount" type="number" placeholder="টাকার পরিমাণ (₹)" class="px-3 py-2 rounded-xl border text-sm font-bold">
+      <!-- TAB B: MONTHLY FEE -->
+      <div id="pTab-fee" style="display:none;">
+        <div class="row-2" style="margin-bottom:8px;">
+          <input id="pfMonth" placeholder="Month">
+          <input id="pfAmount" type="number" placeholder="Amount (₹)">
         </div>
-        <select id="pfMode" class="w-full px-3 py-2 rounded-xl border text-sm">
-          <option>Cash</option><option>UPI / Online</option>
-        </select>
-        <button onclick="saveStudentFee()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl shadow">বেতন জমা নিন</button>
-        <div class="pt-2 border-t">
-          <p class="text-xs font-bold text-slate-500 mb-2">পূর্বের জমার ইতিহাস:</p>
-          <div id="pFeeHistory" class="space-y-1.5 text-xs"></div>
+        <select id="pfMode" style="margin-bottom:10px;"><option>Cash</option><option>UPI / Online</option></select>
+        <button onclick="saveStudentFee()" class="btn btn-accent">💰 বেতন জমা সেভ করুন</button>
+        <div style="margin-top:12px;">
+          <strong style="font-size:12px;color:var(--muted);">পূর্বের জমার তালিকা:</strong>
+          <div id="pFeeHistory" style="margin-top:6px;"></div>
         </div>
       </div>
     </div>
   </div>
 
-<script>
-  const API_KEY = "EDUSHINE_ADMIN_API";
-  const CACHE_DB = "EDUSHINE_ADMIN_DB";
-  const CACHE_LOGO = "EDUSHINE_CUSTOM_LOGO";
-  let DB = { settings: {}, students: [], monitoring: [], fees: [], notices: [] };
-  let activeStudent = null;
+  <div id="toast" class="toast"></div>
 
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+<script>
+  // ডিফল্ট API লিংক (আর কখনো 'সার্ভার কানেক্ট করুন' আসবে না)
+  const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbxODQLhfqMivZz9T2KxbKJXOzmjWS6oPk_Y4D30uQcOBo1oNjXowHvah-kGlIQWYbptTg/exec';
+  const API_KEY = 'EDUSHINE_V2_API';
+  const DB_KEY = 'EDUSHINE_V2_DB';
+  const QUEUE_KEY = 'EDUSHINE_V2_QUEUE';
+  const LOGO_KEY = 'EDUSHINE_V2_LOGO';
+  const AUTH_KEY = 'EDUSHINE_V2_AUTH';
+
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const CURRENT_MONTH = `${MONTHS[new Date().getMonth()]} ${new Date().getFullYear()}`;
 
-  function getApi() { return localStorage.getItem(API_KEY) || ""; }
+  let DB = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || { settings: { AdminPIN: '1234' }, students: [], monitoring: [], fees: [], notices: [] };
+  let queue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+  let activeClass = null, activeStudent = null, isSyncing = false;
+
+  function getApi() { return localStorage.getItem(API_KEY) || DEFAULT_API; }
+  function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2400); }
+  function saveLocal() { localStorage.setItem(DB_KEY, JSON.stringify(DB)); localStorage.setItem(QUEUE_KEY, JSON.stringify(queue)); updateNetUI(); }
+
+  function updateNetUI() {
+    const dot = document.getElementById('netDot'), lbl = document.getElementById('syncLbl');
+    if (navigator.onLine) { dot.classList.remove('off'); lbl.textContent = queue.length ? `Sync (${queue.length})` : 'Live'; }
+    else { dot.classList.add('off'); lbl.textContent = `Off (${queue.length})`; }
+  }
+
+  window.addEventListener('online', () => { updateNetUI(); syncNow(true); });
+  window.addEventListener('offline', updateNetUI);
 
   window.onload = () => {
-    // Class 1 to 12 অপশন তৈরি
-    const clsSel = document.getElementById("sClass");
-    const clsFil = document.getElementById("classFilter");
-    for (let i = 1; i <= 12; i++) {
-      clsSel.innerHTML += `<option value="Class ${i}">Class ${i}</option>`;
-      clsFil.innerHTML += `<option value="Class ${i}">Class ${i}</option>`;
-    }
-    document.getElementById("sJoinDate").value = new Date().toISOString().slice(0,10);
-    document.getElementById("currentMonthLabel").innerText = "মাস: " + CURRENT_MONTH;
-
     const params = new URLSearchParams(window.location.search);
-    if (params.get("api")) {
-      localStorage.setItem(API_KEY, params.get("api").trim());
+    if (params.get('api')) {
+      localStorage.setItem(API_KEY, params.get('api').trim());
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    if (!getApi()) {
-      document.getElementById("setupScreen").classList.remove("hidden");
-      return;
-    }
+    // Class 1 to 12 options
+    const sel = document.getElementById('fClass');
+    for (let i = 1; i <= 12; i++) sel.innerHTML += `<option value="Class ${i}">Class ${i}</option>`;
+    document.getElementById('fJoinDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('curMonthLbl').textContent = CURRENT_MONTH;
 
-    // ইনস্ট্যান্ট লোগো ও ক্যাশ ডেটা লোড
-    applySavedLogo(localStorage.getItem(CACHE_LOGO));
-    const cached = JSON.parse(localStorage.getItem(CACHE_DB) || "null");
-    if (cached) { DB = cached; renderAll(); }
+    applyLogo(localStorage.getItem(LOGO_KEY));
+    updateNetUI();
+    renderAll();
 
-    document.getElementById("loginScreen").classList.remove("hidden");
-    syncData();
+    // Super-fast 220ms splash close
+    setTimeout(() => {
+      const sp = document.getElementById('splashScreen');
+      sp.classList.add('hide');
+      setTimeout(() => sp.style.display = 'none', 200);
+      if (localStorage.getItem(AUTH_KEY) !== '1') {
+        document.getElementById('loginScreen').style.display = 'flex';
+      }
+    }, 220);
+
+    // Silent background sync
+    if (navigator.onLine) syncNow(true);
   };
 
-  function saveApi() {
-    const url = document.getElementById("apiInput").value.trim();
-    if (!url.endsWith("/exec")) return alert("সঠিক /exec লিংক দিন!");
-    localStorage.setItem(API_KEY, url);
-    location.reload();
+  function checkPin() {
+    const entered = document.getElementById('pinInput').value.trim();
+    const realPin = String(DB.settings?.AdminPIN || '1234');
+    if (entered === realPin) {
+      localStorage.setItem(AUTH_KEY, '1');
+      document.getElementById('loginScreen').style.display = 'none';
+      toast('স্বাগতম, Shyamal Sir!');
+    } else toast('ভুল পিন দিয়েছেন!');
   }
 
-  function applySavedLogo(src) {
+  function lockApp() {
+    localStorage.removeItem(AUTH_KEY);
+    document.getElementById('pinInput').value = '';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+
+  function applyLogo(src) {
     if (!src) return;
-    ["loginLogo", "sideLogo", "mobLogo"].forEach(id => {
-      const el = document.getElementById(id);
-      el.src = src; el.classList.remove("hidden");
-    });
-    ["loginDefIcon", "sideDefIcon", "mobDefIcon"].forEach(id => document.getElementById(id).classList.add("hidden"));
-    document.getElementById("dynamicFavicon").href = src;
+    ['splashLogo', 'loginLogo', 'hdrLogo'].forEach(id => { const el = document.getElementById(id); el.src = src; el.style.display = 'block'; });
+    ['splashDefIcon', 'loginDefIcon', 'hdrDefIcon'].forEach(id => document.getElementById(id).style.display = 'none');
+    document.getElementById('dynamicFavicon').href = src;
   }
 
   function handleLogoUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 128; canvas.height = 128;
-        canvas.getContext("2d").drawImage(img, 0, 0, 128, 128);
-        const compressed = canvas.toDataURL("image/jpeg", 0.75);
-        localStorage.setItem(CACHE_LOGO, compressed);
-        applySavedLogo(compressed);
-        alert("নতুন লোগো সেভ হয়ে গেছে!");
+        const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+        c.getContext('2d').drawImage(img, 0, 0, 128, 128);
+        const dataUrl = c.toDataURL('image/jpeg', 0.8);
+        localStorage.setItem(LOGO_KEY, dataUrl);
+        applyLogo(dataUrl);
+        toast('✅ নতুন লোগো সেভ হয়ে গেছে!');
       };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
 
-  async function syncData() {
-    const badge = document.getElementById("syncBadge");
-    if (badge) badge.innerText = "Updating...";
+  async function syncNow(silent = false) {
+    if (!navigator.onLine || isSyncing) return;
+    isSyncing = true;
+    if (!silent) document.getElementById('syncLbl').textContent = '...';
     try {
-      const res = await fetch(`${getApi()}?action=getAllData`);
-      const out = await res.json();
-      if (out.status === "success") {
-        DB = out;
-        localStorage.setItem(CACHE_DB, JSON.stringify(DB));
-        if (DB.settings?.LogoURL && !localStorage.getItem(CACHE_LOGO)) applySavedLogo(DB.settings.LogoURL);
-        renderAll();
+      // ১. কিউতে থাকা লোকাল এন্ট্রিগুলো ব্যাকগ্রাউন্ডে সার্ভারে পাঠানো
+      while (queue.length > 0) {
+        const item = queue[0];
+        const res = await fetch(getApi(), { method: 'POST', body: JSON.stringify(item) });
+        const out = await res.json();
+        if (out.status === 'success') { queue.shift(); saveLocal(); }
+        else break;
       }
-    } catch (e) {}
-    if (badge) badge.innerText = "Live";
-  }
-
-  function checkPin() {
-    const pin = document.getElementById("pinInput").value.trim();
-    const realPin = String(DB.settings?.AdminPIN || "1234");
-    if (pin === realPin) {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("mainApp").classList.remove("hidden");
-      renderAll();
-    } else alert("ভুল পিন!");
+      // ২. সার্ভার থেকে লেটেস্ট ডেটা আনা
+      const res = await fetch(`${getApi()}?action=getAllData`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.status === 'success') {
+        DB = data;
+        saveLocal();
+        renderAll();
+        if (!silent) toast('✅ Synced!');
+      }
+    } catch (e) {
+      if (!silent) toast('নেটওয়ার্ক স্লো — পরে অটো সিঙ্ক হবে');
+    } finally {
+      isSyncing = false;
+      updateNetUI();
+    }
   }
 
   function generateNextId() {
     const nums = (DB.students || []).map(s => {
-      const m = String(s.StudentID || "").match(/ESS(\d+)/i);
+      const m = String(s.StudentID || '').match(/ESS(\d+)/i);
       return m ? parseInt(m[1], 10) : 0;
     });
-    const next = (nums.length ? Math.max(...nums) : 0) + 1;
-    return "ESS" + String(next).padStart(3, "0");
+    return 'ESS' + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, '0');
+  }
+
+  function openPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const bar = document.getElementById('subpageBar');
+    bar.classList.toggle('show', name !== 'home');
+    const titles = { classes: 'Classes (1 - 12)', entry: 'New Admission', dues: 'Monthly Due List', notices: 'Notice Board' };
+    if (titles[name]) document.getElementById('subpageTitle').textContent = titles[name];
+    if (name === 'entry') document.getElementById('nextIdPreview').textContent = generateNextId();
+    window.scrollTo(0, 0);
   }
 
   function renderAll() {
-    const students = DB.students || [];
-    const fees = DB.fees || [];
+    const students = DB.students || [], fees = DB.fees || [], mon = DB.monitoring || [], notices = DB.notices || [];
+    const netCol = fees.reduce((s, f) => s + Number(f.Amount || 0), 0);
+    const paidSet = new Set(fees.filter(f => String(f.Month).toLowerCase() === CURRENT_MONTH.toLowerCase()).map(f => String(f.StudentID).toUpperCase()));
+    const dueList = students.filter(s => !paidSet.has(String(s.StudentID).toUpperCase()));
+    const totalDue = dueList.reduce((s, x) => s + Number(x.MonthlyFee || 0), 0);
 
-    // Net Collection & Dues
-    const netCol = fees.reduce((sum, f) => sum + Number(f.Amount || 0), 0);
-    const paidThisMonth = new Set(fees.filter(f => String(f.Month).toLowerCase() === CURRENT_MONTH.toLowerCase()).map(f => String(f.StudentID).toUpperCase()));
-    const dueStudents = students.filter(s => !paidThisMonth.has(String(s.StudentID).toUpperCase()));
-    const totalDue = dueStudents.reduce((sum, s) => sum + Number(s.MonthlyFee || 0), 0);
+    document.getElementById('stTotal').textContent = students.length;
+    document.getElementById('stEval').textContent = mon.length;
+    document.getElementById('stNet').textContent = '₹' + netCol;
+    document.getElementById('stDue').textContent = '₹' + totalDue;
+    document.getElementById('bannerNet').textContent = '₹' + netCol;
+    document.getElementById('bannerDueSub').textContent = `${dueList.length} জন স্টুডেন্টের এই মাসে ₹${totalDue} বাকি`;
+    document.getElementById('tileNextId').textContent = 'Next: ' + generateNextId();
+    document.getElementById('dueHeroAmt').textContent = '₹' + totalDue;
 
-    document.getElementById("statStudents").innerText = students.length;
-    document.getElementById("statNetCollection").innerText = "₹" + netCol;
-    document.getElementById("statTotalDue").innerText = "₹" + totalDue;
-    document.getElementById("statDueCount").innerText = dueStudents.length + " জন বাকি";
-    document.getElementById("dueTotalBadge").innerText = "₹" + totalDue;
+    const b = document.getElementById('tileDueBadge');
+    b.textContent = dueList.length; b.style.display = dueList.length ? 'block' : 'none';
 
     // Class 1-12 Grid
-    let gridHtml = "";
+    let cHtml = '';
     for (let i = 1; i <= 12; i++) {
-      const cName = "Class " + i;
-      const count = students.filter(s => String(s.Class) === cName).length;
-      gridHtml += `
-        <button onclick="openClass('${cName}')" class="p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition text-center">
-          <p class="font-bold text-sm text-slate-800">Class ${i}</p>
-          <p class="text-[11px] text-blue-600 font-bold">${count} জন</p>
-        </button>`;
+      const cName = 'Class ' + i;
+      const list = students.filter(s => String(s.Class) === cName);
+      cHtml += `<div class="class-card" onclick="openClassView('${cName}')"><div style="font-weight:800;font-size:15px;">${cName}</div><div style="font-size:12px;color:var(--muted);margin-top:3px;">${list.length} Students</div></div>`;
     }
-    document.getElementById("dashClassGrid").innerHTML = gridHtml;
+    document.getElementById('classGrid').innerHTML = cHtml;
+    if (activeClass) renderClassStudents();
 
     // Due List
-    document.getElementById("dueListBox").innerHTML = dueStudents.map(s => `
-      <div class="py-3 flex items-center justify-between gap-2">
-        <div onclick="openStudentProfile('${s.StudentID}')" class="cursor-pointer">
-          <p class="font-bold text-sm text-slate-900">${s.Name} <span class="text-xs text-blue-600">(${s.StudentID})</span></p>
-          <p class="text-xs text-slate-500">${s.Class} • বকেয়া: <b class="text-rose-600">₹${s.MonthlyFee}</b></p>
+    document.getElementById('dueListBox').innerHTML = dueList.length ? dueList.map(s => `
+      <div class="student-row" onclick="openProfile('${s.StudentID}', 'fee')">
+        <div>
+          <div style="font-weight:800;font-size:14px;">${s.Name} <span style="color:var(--accent-light);font-size:11.5px;">(${s.StudentID})</span></div>
+          <div style="font-size:11.5px;color:var(--muted);">${s.Class} • 📞 ${s.Phone}</div>
         </div>
-        <div class="flex gap-2">
-          <a href="https://wa.me/91${String(s.Phone).replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent(`নমস্কার, EduShine by Shyamal Sir থেকে জানাচ্ছি ${s.Name}-এর ${CURRENT_MONTH} মাসের টিউশন ফি ₹${s.MonthlyFee} বাকি আছে।`)}" target="_blank" class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold"><i class="fa-brands fa-whatsapp"></i></a>
-          <button onclick="openStudentProfile('${s.StudentID}', 'fee')" class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-bold">জমা নিন</button>
-        </div>
+        <span class="badge-due">Due ₹${s.MonthlyFee}</span>
       </div>
-    `).join("") || `<p class="text-xs text-emerald-600 py-6 text-center font-bold">🎉 এই মাসে কারও ফি বাকি নেই!</p>`;
+    `).join('') : '<div style="text-align:center;color:var(--success);font-weight:700;padding:12px;">🎉 এই মাসে কারও ফি বাকি নেই!</div>';
 
-    renderClassStudents();
+    // Notices
+    document.getElementById('noticeListBox').innerHTML = notices.length ? notices.slice().reverse().map(n => `
+      <div style="border-bottom:1px solid var(--border);padding:9px 0;font-size:13px;">
+        <strong>${n.Title}</strong> <small style="color:var(--muted);">(${n.Date})</small><br>
+        <span style="color:var(--text-2);">${n.Message}</span>
+      </div>
+    `).join('') : '<div style="text-align:center;color:var(--muted);font-size:12.5px;">কোনো নোটিশ নেই।</div>';
   }
 
-  function openClass(cName) {
-    document.getElementById("classFilter").value = cName;
-    showTab("classes");
+  function openClassView(cName) {
+    activeClass = cName;
+    document.getElementById('classGridView').style.display = 'none';
+    document.getElementById('classListView').style.display = 'block';
+    document.getElementById('activeClassTitle').textContent = cName;
     renderClassStudents();
+  }
+  function closeClassView() { activeClass = null; document.getElementById('classListView').style.display = 'none'; document.getElementById('classGridView').style.display = 'block'; }
+  function openEntryForClass() { document.getElementById('fClass').value = activeClass || 'Class 1'; openPage('entry'); }
+
+  function studentRowHtml(s) {
+    return `<div class="student-row" onclick="openProfile('${s.StudentID}', 'perf')">
+      <div>
+        <div style="font-weight:800;font-size:14.5px;">${s.Name} <span style="color:var(--accent-light);font-size:11.5px;">(${s.StudentID})</span></div>
+        <div style="font-size:11.5px;color:var(--muted);">${s.Class} • ফি: ₹${s.MonthlyFee} • 📞 ${s.Phone}</div>
+      </div>
+      <span style="color:var(--accent-light);font-weight:800;">খুলুন →</span>
+    </div>`;
   }
 
   function renderClassStudents() {
-    const cls = document.getElementById("classFilter").value;
-    const q = (document.getElementById("stuSearch").value || "").toLowerCase();
-    const list = (DB.students || []).filter(s =>
-      (cls === "ALL" || String(s.Class) === cls) &&
-      (String(s.Name).toLowerCase().includes(q) || String(s.StudentID).toLowerCase().includes(q))
-    );
-
-    document.getElementById("classStudentList").innerHTML = list.map(s => `
-      <div onclick="openStudentProfile('${s.StudentID}')" class="py-3 flex items-center justify-between cursor-pointer hover:bg-slate-50 px-2 rounded-xl">
-        <div>
-          <p class="font-bold text-sm text-slate-900">${s.Name} <span class="text-[11px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-md ml-1">${s.StudentID}</span></p>
-          <p class="text-xs text-slate-500 mt-0.5">${s.Class} • ফি: ₹${s.MonthlyFee} • ভর্তি: ${s.JoinDate || "--"}</p>
-        </div>
-        <span class="text-xs font-bold text-blue-600">খুলুন <i class="fa-solid fa-chevron-right ml-1"></i></span>
-      </div>
-    `).join("") || `<p class="text-xs text-slate-400 py-6 text-center">এই ক্লাসে কোনো স্টুডেন্ট নেই।</p>`;
+    const list = (DB.students || []).filter(s => String(s.Class) === activeClass);
+    document.getElementById('classStudentList').innerHTML = list.length ? list.map(studentRowHtml).join('') : '<div class="card" style="text-align:center;color:var(--muted);">এই ক্লাসে কোনো স্টুডেন্ট নেই।</div>';
   }
 
-  function openAddStudentModal() {
-    document.getElementById("sId").value = generateNextId();
-    const curCls = document.getElementById("classFilter").value;
-    if (curCls !== "ALL") document.getElementById("sClass").value = curCls;
-    document.getElementById("addStuModal").classList.remove("hidden");
+  function renderGlobalSearch() {
+    const q = document.getElementById('globalSearch').value.toLowerCase().trim();
+    const res = document.getElementById('globalSearchResults'), grid = document.getElementById('classGrid');
+    if (!q) { res.innerHTML = ''; grid.style.display = 'grid'; return; }
+    grid.style.display = 'none';
+    const list = (DB.students || []).filter(s => String(s.Name).toLowerCase().includes(q) || String(s.StudentID).toLowerCase().includes(q));
+    res.innerHTML = list.length ? list.map(studentRowHtml).join('') : '<div class="card" style="text-align:center;color:var(--muted);">পাওয়া যায়নি।</div>';
   }
 
-  function openStudentProfile(stuId, defaultTab = "perf") {
+  // ===== ০ms OPTIMISTIC SAVE FUNCTIONS =====
+  function enqueueAndSync(action, data) {
+    queue.push({ action, data });
+    saveLocal();
+    renderAll();
+    if (navigator.onLine) setTimeout(() => syncNow(true), 150);
+  }
+
+  function saveNewStudent(e) {
+    e.preventDefault();
+    const newStu = {
+      StudentID: generateNextId(), Name: fName.value.trim(), Class: fClass.value,
+      Batch: fBatch.value.trim() || 'Regular', Phone: fMobile.value.trim(),
+      GuardianPhone: fMobile.value.trim(), MonthlyFee: Number(fFee.value) || 0, JoinDate: fJoinDate.value
+    };
+    DB.students.push(newStu);
+    e.target.reset();
+    document.getElementById('fJoinDate').value = new Date().toISOString().slice(0, 10);
+    enqueueAndSync('addStudent', newStu);
+    toast(`✅ ${newStu.Name} (${newStu.StudentID}) ভর্তি হয়েছে!`);
+    openPage('classes');
+  }
+
+  function openProfile(stuId, tab = 'perf') {
     activeStudent = (DB.students || []).find(s => String(s.StudentID) === String(stuId));
     if (!activeStudent) return;
-    document.getElementById("pName").innerText = `${activeStudent.Name} (${activeStudent.StudentID})`;
-    document.getElementById("pMeta").innerText = `${activeStudent.Class} • ফোন: ${activeStudent.Phone} • মাসিক ফি: ₹${activeStudent.MonthlyFee}`;
-    document.getElementById("pfMonth").value = CURRENT_MONTH;
-    document.getElementById("pfAmount").value = activeStudent.MonthlyFee || "";
+    document.getElementById('pName').textContent = `${activeStudent.Name} (${activeStudent.StudentID})`;
+    document.getElementById('pMeta').textContent = `${activeStudent.Class} • 📞 ${activeStudent.Phone} • মাসিক ফি: ₹${activeStudent.MonthlyFee}`;
+    document.getElementById('pfMonth').value = CURRENT_MONTH;
+    document.getElementById('pfAmount').value = activeStudent.MonthlyFee || '';
 
-    const stuFees = (DB.fees || []).filter(f => String(f.StudentID) === String(stuId)).reverse();
-    document.getElementById("pFeeHistory").innerHTML = stuFees.map(f =>
-      `<div class="flex justify-between bg-slate-50 p-2 rounded-lg"><span><b>${f.Month}</b> (${f.Date})</span><span class="font-bold text-emerald-700">₹${f.Amount}</span></div>`
-    ).join("") || `<p class="text-slate-400">কোনো জমার রেকর্ড নেই।</p>`;
+    const fees = (DB.fees || []).filter(f => String(f.StudentID) === String(stuId)).reverse();
+    document.getElementById('pFeeHistory').innerHTML = fees.length ? fees.map(f =>
+      `<div style="display:flex;justify-content:space-between;background:var(--bg-card);padding:8px 10px;border-radius:10px;margin-bottom:5px;font-size:12px;border:1px solid var(--border);"><span><b>${f.Month}</b> (${f.Date})</span><span style="color:var(--success);font-weight:800;">₹${f.Amount}</span></div>`
+    ).join('') : '<div style="font-size:12px;color:var(--muted);">কোনো জমার রেকর্ড নেই।</div>';
 
-    switchProfileTab(defaultTab);
-    document.getElementById("stuProfileModal").classList.remove("hidden");
+    switchPTab(tab);
+    document.getElementById('profileModal').classList.add('open');
   }
-
-  function switchProfileTab(t) {
-    document.getElementById("pTab-perf").classList.toggle("hidden", t !== "perf");
-    document.getElementById("pTab-fee").classList.toggle("hidden", t !== "fee");
-    document.getElementById("pt-perf").className = t === "perf" ? "py-2 rounded-lg bg-white shadow text-xs font-bold text-blue-600" : "py-2 rounded-lg text-xs font-bold text-slate-600";
-    document.getElementById("pt-fee").className = t === "fee" ? "py-2 rounded-lg bg-white shadow text-xs font-bold text-blue-600" : "py-2 rounded-lg text-xs font-bold text-slate-600";
+  function closeProfile() { document.getElementById('profileModal').classList.remove('open'); }
+  function switchPTab(t) {
+    document.getElementById('pTab-perf').style.display = t === 'perf' ? 'block' : 'none';
+    document.getElementById('pTab-fee').style.display = t === 'fee' ? 'block' : 'none';
+    document.getElementById('ptPerfBtn').classList.toggle('active', t === 'perf');
+    document.getElementById('ptFeeBtn').classList.toggle('active', t === 'fee');
   }
-
   function applyGradePreset() {
-    const v = document.getElementById("mGradePreset").value;
-    ["mAtt","mUnd","mPart","mCw","mHwScore"].forEach(id => document.getElementById(id).value = v);
-  }
-
-  async function postData(action, data, closeId) {
-    const res = await fetch(getApi(), { method: "POST", body: JSON.stringify({ action, data }) });
-    const out = await res.json();
-    if (out.status === "success") {
-      alert(out.message || "সফলভাবে সেভ হয়েছে!");
-      if (closeId) closeModal(closeId);
-      syncData();
-    } else alert("সমস্যা হয়েছে: " + out.message);
-  }
-
-  function saveNewStudent() {
-    if (!sName.value.trim()) return alert("স্টুডেন্টের নাম দিন!");
-    postData("addStudent", {
-      StudentID: sId.value, Name: sName.value.trim(), Class: sClass.value,
-      Batch: sBatch.value || "Regular", Phone: sPhone.value.trim(),
-      GuardianPhone: sPhone.value.trim(), MonthlyFee: sFee.value || 0, JoinDate: sJoinDate.value
-    }, "addStuModal");
+    const v = document.getElementById('mGradePreset').value;
+    ['mAtt','mUnd','mPart','mCw','mHwScore'].forEach(id => document.getElementById(id).value = v);
   }
 
   function savePerformance() {
+    if (!activeStudent) return;
     const att = Number(mAtt.value), und = Number(mUnd.value), part = Number(mPart.value), cw = Number(mCw.value), hw = Number(mHwScore.value);
-    const attBonus = mAttendance.value === "Present" ? 10 : 0;
-    const totalPercent = Math.round(((att + und + part + cw + hw + attBonus) / 60) * 100);
-
-    postData("addMonitoring", {
-      Date: new Date().toLocaleDateString("en-GB"),
-      StudentID: activeStudent.StudentID, StudentName: activeStudent.Name,
-      Subject: mSubject.value || "General", Attendance: mAttendance.value,
+    const totalPercent = Math.round(((att + und + part + cw + hw + (mAttendance.value === 'Present' ? 10 : 0)) / 60) * 100);
+    const rec = {
+      Date: new Date().toLocaleDateString('en-GB'), StudentID: activeStudent.StudentID, StudentName: activeStudent.Name,
+      Subject: mSubject.value || 'General', Attendance: mAttendance.value,
       Attention: att, Understanding: und, Participation: part, Classwork: cw,
       HomeworkScore: hw, HomeworkStatus: mHwStatus.value, TotalPercent: totalPercent,
       ClassTestScore: mTestScore.value, ClassTestFull: mTestFull.value, TeacherRemark: mRemark.value
-    }, "stuProfileModal");
+    };
+    DB.monitoring.push(rec);
+    closeProfile();
+    enqueueAndSync('addMonitoring', rec);
+    toast(`✅ ${activeStudent.Name}: ${totalPercent}% সেভ হয়েছে!`);
   }
 
   function saveStudentFee() {
-    postData("addFee", {
-      ReceiptNo: "REC" + Date.now().toString().slice(-5), Date: new Date().toLocaleDateString("en-GB"),
+    if (!activeStudent) return;
+    const rec = {
+      ReceiptNo: 'REC' + Date.now().toString().slice(-5), Date: new Date().toLocaleDateString('en-GB'),
       StudentID: activeStudent.StudentID, StudentName: activeStudent.Name,
-      Month: pfMonth.value, Amount: pfAmount.value, Mode: pfMode.value
-    }, "stuProfileModal");
+      Month: pfMonth.value, Amount: Number(pfAmount.value) || 0, Mode: pfMode.value
+    };
+    DB.fees.push(rec);
+    closeProfile();
+    enqueueAndSync('addFee', rec);
+    toast(`✅ ₹${rec.Amount} বেতন জমা হয়েছে!`);
   }
 
-  function addNotice() {
-    if (!nTitle.value || !nMsg.value) return alert("শিরোনাম ও বিবরণ দিন।");
-    postData("addNotice", { Date: new Date().toLocaleDateString("en-GB"), Title: nTitle.value, Message: nMsg.value, VideoOrLink: nLink.value });
+  function saveNotice(e) {
+    e.preventDefault();
+    const rec = { Date: new Date().toLocaleDateString('en-GB'), Title: nTitle.value.trim(), Message: nMsg.value.trim(), VideoOrLink: nLink.value.trim() };
+    DB.notices.push(rec);
+    e.target.reset();
+    enqueueAndSync('addNotice', rec);
+    toast('✅ নোটিশ পাবলিশ হয়েছে!');
   }
 
   function copyStudentLink() {
-    const base = window.location.href.replace("admin.html", "student.html").split("?")[0];
-    navigator.clipboard.writeText(`${base}?api=${encodeURIComponent(getApi())}`).then(() => alert("স্টুডেন্ট অ্যাপের লিংক কপি হয়েছে!"));
-  }
-
-  function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-
-  function showTab(name) {
-    ["dash", "classes", "dues", "notice"].forEach(t => {
-      document.getElementById("tab-" + t).classList.add("hidden");
-      document.getElementById("d-" + t)?.classList.remove("nav-active");
-      document.getElementById("m-" + t)?.classList.remove("mob-active");
-    });
-    document.getElementById("tab-" + name).classList.remove("hidden");
-    document.getElementById("d-" + name)?.classList.add("nav-active");
-    document.getElementById("m-" + name)?.classList.add("mob-active");
+    const base = window.location.href.replace('admin.html', 'student.html').split('?')[0];
+    navigator.clipboard.writeText(`${base}?api=${encodeURIComponent(getApi())}`).then(() => toast('📲 স্টুডেন্ট অ্যাপের লিংক কপি হয়েছে!'));
   }
 </script>
 </body>
